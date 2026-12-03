@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasa &amp; Bollo | Hamburguesas al Carbón</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FFFFFF',
+                        creamDark: '#ECDEB9',
+                        charcoal: '#1E1916',
+                        brownDark: '#46382F',
+                        mustard: '#F6B037',
+                        mustardHover: '#F29A0D',
+                        terracotta: '#D94325',
+                        terracottaHover: '#B83217',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-tickets-area,
+            #print-tickets-area * {
+                visibility: visible;
+            }
+            #print-tickets-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff;
+                color: #000000;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-mustard selection:text-charcoal">
+
+    <!-- Sitio Público -->
+    <div id="public-site-wrapper">
+        <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b border-charcoal/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 bg-charcoal rounded-xl flex items-center justify-center border border-mustard/60">
+                        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                            <path d="M7 15C7 9.5 11.8 6 18 6C24.2 6 29 9.5 29 15H7Z" fill="#F6B037"/>
+                            <circle cx="14" cy="10.5" r="1" fill="#1E1916"/>
+                            <circle cx="18" cy="9.2" r="1" fill="#1E1916"/>
+                            <circle cx="22" cy="10.5" r="1" fill="#1E1916"/>
+                            <path d="M6 19.5C9.5 17.5 12.5 21.5 16 19.2C18.5 17.5 20.5 17.5 23 19.5C25.5 21.2 28 18.2 30 19.5" stroke="#D94325" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M7.5 23.5H28.5V25C28.5 27.5 26.5 29.5 24 29.5H12C9.5 29.5 7.5 27.5 7.5 25V23.5Z" fill="#F6B037"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-xl tracking-tight text-charcoal block leading-none">
+                            BRASA <span class="text-terracotta">&amp;</span> BOLLO
+                        </span>
+                        <span class="text-[10px] font-semibold tracking-[0.2em] text-brownDark uppercase">Deliciosas Hamburguesas al Carbón</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-charcoal/80">
+                    <a href="#inicio" class="hover:text-terracotta transition-colors">Especialidades</a>
+                    <a href="#menu-publico" class="hover:text-terracotta transition-colors">Menú</a>
+                    <a href="#nosotros" class="hover:text-terracotta transition-colors">Nuestra Cocina</a>
+                    <a href="#sucursales" class="hover:text-terracotta transition-colors">Ubicación</a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="togglePublicCart(true)" class="px-4 py-2.5 bg-mustard hover:bg-mustardHover text-charcoal font-semibold text-xs sm:text-sm rounded-xl transition-colors flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Mi Orden</span>
+                        <span id="public-cart-badge" class="px-2 py-0.5 bg-charcoal text-cream text-xs rounded-full">0</span>
+                    </button>
+                    <button onclick="openStaffLoginModal()" class="p-2.5 text-charcoal/70 hover:text-charcoal hover:bg-creamDark/50 rounded-xl transition-colors" title="Acceso de personal">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero & Carrusel -->
+        <section id="inicio" class="py-6 sm:py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative rounded-3xl overflow-hidden shadow-xl bg-charcoal min-h-[500px] flex items-center">
+                    <div id="hero-carousel-track" class="absolute inset-0 w-full h-full"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/25 z-10 pointer-events-none"></div>
+
+                    <div class="relative z-20 w-full px-6 sm:px-12 lg:px-16 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-mustard/15 border border-mustard/30 text-mustard font-semibold text-xs uppercase tracking-wider">
+                                Carne 100% Angus • Pan Brioche del Día
+                            </span>
+                            <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-[3.25rem] text-cream leading-[1.08]">
+                                Directo de la brasa <span class="text-terracotta">a tu mesa</span>, sin esperas.
+                            </h1>
+                            <p class="text-sm sm:text-base text-cream/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                Personaliza el término de tu carne e ingredientes desde tu mesa o para llevar. Preparamos cada orden al momento en nuestra parrilla.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                                <a href="#menu-publico" class="w-full sm:w-auto px-8 py-3.5 bg-terracotta hover:bg-terracottaHover text-white font-semibold rounded-xl transition-colors text-center">
+                                    Ver Menú y Ordenar
+                                </a>
+                                <a href="#sucursales" class="w-full sm:w-auto px-7 py-3.5 bg-white/10 hover:bg-white/20 text-cream font-semibold rounded-xl transition-colors text-center">
+                                    Horarios y Sucursal
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                            <div id="hero-active-card" class="w-full max-w-sm bg-charcoal/85 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-cream shadow-2xl space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="moveCarousel(-1)" aria-label="Anterior" class="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-charcoal/70 hover:bg-mustard text-cream hover:text-charcoal flex items-center justify-center transition-colors">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="moveCarousel(1)" aria-label="Siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-charcoal/70 hover:bg-mustard text-cream hover:text-charcoal flex items-center justify-center transition-colors">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                    <div id="hero-carousel-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menú Público -->
+        <section id="menu-publico" class="py-14 bg-creamDark/25 border-y border-charcoal/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Carta Completa</span>
+                        <h2 class="font-display font-black text-3xl sm:text-4xl text-charcoal mt-1">Nuestro Menú</h2>
+                    </div>
+                    <div id="public-category-tabs" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div id="public-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- Propuesta de Valor -->
+        <section id="nosotros" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-7 rounded-2xl border border-charcoal/10 space-y-2.5">
+                    <i data-lucide="beef" class="w-6 h-6 text-terracotta"></i>
+                    <h3 class="font-display font-bold text-lg text-charcoal">Productos Frescos</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed">Preparamos nuestros cortes todos los días sin conservadores para conservar el jugo natural de la carne.</p>
+                </div>
+                <div class="p-7 rounded-2xl border border-charcoal/10 space-y-2.5">
+                    <i data-lucide="flame" class="w-6 h-6 text-terracotta"></i>
+                    <h3 class="font-display font-bold text-lg text-charcoal">Al Carbón y al Momento</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed">Cada nota especial que agregas en tu orden pasa directo a la estación de parrilla.</p>
+                </div>
+                <div class="p-7 rounded-2xl border border-charcoal/10 space-y-2.5">
+                    <i data-lucide="receipt" class="w-6 h-6 text-terracotta"></i>
+                    <h3 class="font-display font-bold text-lg text-charcoal">Pago Flexible</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed">Aceptamos efectivo, tarjetas y transferencias en mostrador con comprobante inmediato.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="sucursales" class="bg-charcoal text-cream py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-terracotta rounded-lg flex items-center justify-center font-display font-black text-white text-sm">B&amp;B</div>
+                    <div>
+                        <span class="font-display font-bold text-lg text-cream">Brasa &amp; Bollo</span>
+                        <p class="text-xs text-cream/65">Canela, Granjas México, Iztacalco, 08400, CDMX • Lunes a Domingo de 10:00 a 22:00 hrs</p>
+                    </div>
+                </div>
+                <button onclick="openStaffLoginModal()" class="text-xs text-cream/60 hover:text-cream underline underline-offset-4 transition-colors">
+                    Iniciar Sesión
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Drawer Carrito Cliente -->
+    <div id="public-cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-charcoal/65 backdrop-blur-xs">
+        <div class="bg-cream w-full max-w-md h-full flex flex-col justify-between p-6 shadow-2xl overflow-y-auto">
+            <div class="space-y-4">
+                <div class="flex justify-between items-center border-b border-charcoal/10 pb-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase text-terracotta">Resumen</span>
+                        <h3 class="font-display font-black text-2xl text-charcoal">Tu Pedido</h3>
+                    </div>
+                    <button onclick="togglePublicCart(false)" class="p-2 rounded-lg hover:bg-creamDark text-charcoal">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-charcoal/75 mb-1">Nombre o Número de Mesa</label>
+                    <input type="text" id="public-customer-name" placeholder="Ej. Mesa 3 - Carlos" class="w-full px-3.5 py-2.5 rounded-xl bg-creamDark/30 border border-charcoal/15 text-sm">
+                </div>
+
+                <div id="public-cart-items" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+
+                <div class="space-y-2 pt-2 border-t border-charcoal/10">
+                    <label class="block text-xs font-semibold uppercase text-charcoal/80">Método de Pago</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectPublicPayment('Efectivo')" data-pubpay="Efectivo" class="pub-pay-btn py-2.5 px-2 rounded-xl text-xs font-semibold bg-creamDark/40 border border-charcoal/15">Efectivo</button>
+                        <button type="button" onclick="selectPublicPayment('Tarjeta')" data-pubpay="Tarjeta" class="pub-pay-btn py-2.5 px-2 rounded-xl text-xs font-semibold bg-creamDark/40 border border-charcoal/15">Tarjeta</button>
+                        <button type="button" onclick="selectPublicPayment('Transferencia')" data-pubpay="Transferencia" class="pub-pay-btn py-2.5 px-2 rounded-xl text-xs font-semibold bg-creamDark/40 border border-charcoal/15">Transferencia</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-charcoal/10">
+                <div class="flex justify-between font-display font-black text-xl text-charcoal">
+                    <span>Total</span>
+                    <span id="public-cart-total">$0.00 MXN</span>
+                </div>
+                <button onclick="submitPublicOrder()" class="w-full py-3.5 bg-terracotta hover:bg-terracottaHover text-white font-semibold rounded-xl transition-colors">
+                    Confirmar y Enviar Orden
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login Personal -->
+    <div id="staff-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-xs">
+        <div class="max-w-md w-full bg-cream rounded-3xl shadow-2xl border border-charcoal/10 p-8 space-y-5 relative">
+            <button onclick="closeStaffLoginModal()" class="absolute top-6 right-6 p-2 rounded-lg hover:bg-creamDark text-charcoal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="space-y-1">
+                <span class="text-xs font-bold uppercase text-terracotta">Acceso Interno</span>
+                <h2 class="font-display font-black text-2xl text-charcoal">Iniciar Sesión</h2>
+                <p class="text-xs text-charcoal/65">Ingresa tus credenciales de Admin o Cocina.</p>
+            </div>
+
+            <form onsubmit="handleRoleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-charcoal/80 mb-1">Correo</label>
+                    <input type="email" id="auth-user" required placeholder="usuario@brasaybollo.mx" class="w-full px-4 py-3 rounded-xl bg-creamDark/30 border border-charcoal/15 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-charcoal/80 mb-1">Contraseña</label>
+                    <input type="password" id="auth-pass" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-creamDark/30 border border-charcoal/15 text-sm">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-charcoal hover:bg-terracotta text-white font-semibold rounded-xl transition-colors">
+                    Ingresar
+                </button>
+            </form>
+
+            <div class="pt-2 border-t border-charcoal/10 flex gap-2 text-xs">
+                <button type="button" onclick="quickFill('admin@brasaybollo.mx', 'admin123')" class="flex-1 py-2 px-3 bg-creamDark/50 hover:bg-mustard/30 rounded-lg font-medium text-charcoal">
+                    Autocompletar Admin
+                </button>
+                <button type="button" onclick="quickFill('cocina@brasaybollo.mx', 'cocina123')" class="flex-1 py-2 px-3 bg-creamDark/50 hover:bg-mustard/30 rounded-lg font-medium text-charcoal">
+                    Autocompletar Cocina
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplicación Interna (POS & Cocina) -->
+    <div id="staff-app-shell" class="hidden min-h-screen flex flex-col bg-cream">
+        <header class="sticky top-0 z-40 bg-charcoal text-cream border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-terracotta rounded-xl flex items-center justify-center font-display font-black text-white">B&amp;B</div>
+                    <div>
+                        <span class="font-display font-bold text-lg text-cream block leading-none">Brasa &amp; Bollo</span>
+                        <span id="header-role-badge" class="text-[11px] font-medium text-mustard uppercase tracking-wider">Estación</span>
+                    </div>
+                </div>
+
+                <nav id="admin-nav" class="hidden md:flex items-center space-x-1">
+                    <button onclick="switchAdminView('pos')" data-view="pos" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-terracotta text-white">Punto de Venta</button>
+                    <button onclick="switchAdminView('monitor')" data-view="monitor" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold text-cream/80 hover:bg-white/10">
+                        Entregas <span id="ready-alert-badge" class="hidden ml-1.5 px-1.5 py-0.5 bg-mustard text-charcoal text-xs font-bold rounded-full">0</span>
+                    </button>
+                    <button onclick="switchAdminView('catalog')" data-view="catalog" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold text-cream/80 hover:bg-white/10">Productos</button>
+                    <button onclick="switchAdminView('reports')" data-view="reports" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold text-cream/80 hover:bg-white/10">Reportes</button>
+                </nav>
+
+                <button onclick="logoutRole()" class="px-3.5 py-2 bg-white/10 hover:bg-terracotta text-cream font-medium text-xs rounded-lg transition-colors">
+                    Salir
+                </button>
+            </div>
+
+            <!-- Navegación móvil Admin -->
+            <div id="admin-nav-mobile" class="hidden md:hidden flex overflow-x-auto gap-2 px-4 pb-3">
+                <button onclick="switchAdminView('pos')" data-view="pos" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-terracotta text-white">Punto de Venta</button>
+                <button onclick="switchAdminView('monitor')" data-view="monitor" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-cream">Entregas</button>
+                <button onclick="switchAdminView('catalog')" data-view="catalog" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-cream">Productos</button>
+                <button onclick="switchAdminView('reports')" data-view="reports" class="admin-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-cream">Reportes</button>
+            </div>
+        </header>
+
+        <!-- Vista Administrador -->
+        <main id="admin-interface" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-creamDark/40 p-5 rounded-2xl border border-charcoal/10">
+                    <p class="text-xs font-semibold uppercase text-charcoal/60">En Preparación</p>
+                    <p id="kpi-active" class="font-display font-black text-3xl text-charcoal mt-1">0</p>
+                </div>
+                <div class="bg-terracotta text-white p-5 rounded-2xl">
+                    <p class="text-xs font-semibold uppercase text-white/80">Listas para Entrega</p>
+                    <p id="kpi-ready" class="font-display font-black text-3xl mt-1">0</p>
+                </div>
+                <div class="bg-mustard/25 p-5 rounded-2xl border border-mustard/40">
+                    <p class="text-xs font-semibold uppercase text-brownDark">Entregadas Hoy</p>
+                    <p id="kpi-delivered" class="font-display font-black text-3xl text-charcoal mt-1">0</p>
+                </div>
+                <div class="bg-charcoal text-cream p-5 rounded-2xl">
+                    <p class="text-xs font-semibold uppercase text-mustard">Ingresos del Día</p>
+                    <p id="kpi-sales" class="font-display font-black text-3xl mt-1">$0.00</p>
+                </div>
+            </section>
+
+            <!-- POS -->
+            <section id="view-pos" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-display font-bold text-2xl text-charcoal">Nueva Orden</h2>
+                        <div id="pos-category-tabs" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div id="pos-products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-creamDark/35 rounded-2xl border border-charcoal/15 p-6 space-y-4 sticky top-24">
+                        <div class="flex justify-between items-center border-b border-charcoal/10 pb-3">
+                            <h3 class="font-display font-bold text-xl text-charcoal">Pedido</h3>
+                            <button onclick="clearCurrentOrder()" class="text-xs font-semibold text-charcoal/60 hover:text-terracotta">Vaciar</button>
+                        </div>
+
+                        <input type="text" id="order-customer" placeholder="Cliente o Mesa (ej. Mesa 4)" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-sm">
+                        <div id="pos-order-items" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+
+                        <div class="space-y-2 pt-2 border-t border-charcoal/10">
+                            <label class="block text-xs font-semibold uppercase text-charcoal/75">Método de Pago</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="selectPaymentMethod('Efectivo')" data-pay="Efectivo" class="pay-btn py-2 rounded-lg text-xs font-semibold bg-cream border border-charcoal/15">Efectivo</button>
+                                <button type="button" onclick="selectPaymentMethod('Tarjeta')" data-pay="Tarjeta" class="pay-btn py-2 rounded-lg text-xs font-semibold bg-cream border border-charcoal/15">Tarjeta</button>
+                                <button type="button" onclick="selectPaymentMethod('Transferencia')" data-pay="Transferencia" class="pay-btn py-2 rounded-lg text-xs font-semibold bg-cream border border-charcoal/15">Transferencia</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-cream p-4 rounded-xl border border-charcoal/10 flex justify-between items-center">
+                            <span class="text-xs text-charcoal/70">Total (<span id="pos-items-count">0</span> art.)</span>
+                            <span id="pos-total" class="font-display font-black text-2xl text-charcoal">$0.00 MXN</span>
+                        </div>
+
+                        <button onclick="confirmAndSendOrder()" class="w-full py-3.5 bg-terracotta hover:bg-terracottaHover text-white font-semibold rounded-xl transition-colors">
+                            Cobrar y Enviar a Cocina
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Monitor -->
+            <section id="view-monitor" class="hidden space-y-5">
+                <h2 class="font-display font-bold text-2xl text-charcoal">Órdenes en Curso</h2>
+                <div id="admin-ready-banner" class="hidden bg-terracotta text-white p-4 rounded-xl text-sm font-medium">
+                    Hay órdenes listas en cocina esperando entrega en mostrador.
+                </div>
+                <div id="admin-active-orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- Catálogo -->
+            <section id="view-catalog" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4">
+                    <div class="bg-creamDark/40 p-6 rounded-2xl border border-charcoal/10 space-y-4">
+                        <h3 id="catalog-form-title" class="font-display font-bold text-xl text-charcoal">Agregar Producto</h3>
+                        <form onsubmit="saveProduct(event)" class="space-y-3">
+                            <input type="hidden" id="prod-id">
+                            <input type="text" id="prod-name" required placeholder="Nombre del platillo" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-sm">
+                            <div class="grid grid-cols-2 gap-3">
+                                <select id="prod-category" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-sm">
+                                    <option value="Hamburguesas Clásicas">Hamburguesas Clásicas</option>
+                                    <option value="Hamburguesas Especiales">Hamburguesas Especiales</option>
+                                    <option value="Acompañamientos">Acompañamientos</option>
+                                    <option value="Bebidas y Malteadas">Bebidas y Malteadas</option>
+                                </select>
+                                <input type="number" id="prod-price" step="0.01" min="1" required placeholder="Precio MXN" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-sm">
+                            </div>
+                            <input type="url" id="prod-image" placeholder="URL de fotografía" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-sm">
+                            <label class="flex items-center gap-2 text-xs font-medium text-charcoal/80">
+                                <input type="checkbox" id="prod-featured" class="accent-terracotta"> Destacar en portada
+                            </label>
+                            <textarea id="prod-ingredients" rows="3" required placeholder="Descripción e ingredientes..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-charcoal/15 text-sm"></textarea>
+                            <div class="flex gap-2">
+                                <button type="submit" class="flex-1 py-2.5 bg-charcoal hover:bg-terracotta text-cream font-semibold text-sm rounded-xl transition-colors">Guardar</button>
+                                <button type="button" onclick="resetProductForm()" class="px-4 py-2.5 bg-cream text-charcoal font-medium text-xs rounded-xl border border-charcoal/15">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="lg:col-span-8">
+                    <div id="catalog-admin-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- Reportes -->
+            <section id="view-reports" class="hidden space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <h2 class="font-display font-bold text-2xl text-charcoal">Historial de Ventas</h2>
+                    <div class="flex items-center gap-2">
+                        <input type="date" id="report-date-from" onchange="renderReports()" class="px-3 py-2 rounded-lg border border-charcoal/15 text-xs">
+                        <input type="date" id="report-date-to" onchange="renderReports()" class="px-3 py-2 rounded-lg border border-charcoal/15 text-xs">
+                        <button onclick="clearReportDates()" class="px-3 py-2 bg-charcoal text-cream font-medium text-xs rounded-lg">Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl border border-charcoal/10">
+                        <p class="text-xs text-charcoal/60">Total Periodo</p>
+                        <p id="rep-total-sales" class="font-display font-black text-xl text-terracotta">$0.00</p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-charcoal/10">
+                        <p class="text-xs text-charcoal/60">Órdenes</p>
+                        <p id="rep-total-orders" class="font-display font-black text-xl text-charcoal">0</p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-charcoal/10">
+                        <p class="text-xs text-charcoal/60">Efectivo</p>
+                        <p id="rep-cash" class="font-display font-black text-xl text-charcoal">$0.00</p>
+                    </div>
+                    <div class="p-4 rounded-xl border border-charcoal/10">
+                        <p class="text-xs text-charcoal/60">Tarjeta / Transf.</p>
+                        <p id="rep-digital" class="font-display font-black text-xl text-charcoal">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-charcoal/10 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-creamDark/40 border-b border-charcoal/10 text-xs uppercase text-charcoal/70">
+                            <tr>
+                                <th class="p-3.5">Folio</th>
+                                <th class="p-3.5">Origen</th>
+                                <th class="p-3.5">Fecha</th>
+                                <th class="p-3.5">Cliente</th>
+                                <th class="p-3.5">Detalle</th>
+                                <th class="p-3.5">Pago</th>
+                                <th class="p-3.5">Estado</th>
+                                <th class="p-3.5 text-right">Total</th>
+                                <th class="p-3.5 text-center">Ticket</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table-body" class="divide-y divide-charcoal/10"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Vista Cocina -->
+        <main id="cook-interface" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+            <div class="flex justify-between items-center">
+                <h2 class="font-display font-bold text-2xl text-charcoal">Monitor de Cocina</h2>
+                <div class="flex gap-4 text-xs font-semibold">
+                    <span>Pendientes: <strong id="cook-pending-count" class="text-terracotta">0</strong></span>
+                    <span>En Parrilla: <strong id="cook-grill-count" class="text-brownDark">0</strong></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-creamDark/30 p-4 rounded-2xl border border-charcoal/10 space-y-3">
+                    <h3 class="font-semibold text-sm text-charcoal flex justify-between px-1">
+                        <span>Recibidas</span>
+                        <span id="col-recibida-badge" class="text-xs font-bold">0</span>
+                    </h3>
+                    <div id="cook-col-recibida" class="space-y-3"></div>
+                </div>
+
+                <div class="bg-mustard/15 p-4 rounded-2xl border border-mustard/30 space-y-3">
+                    <h3 class="font-semibold text-sm text-brownDark flex justify-between px-1">
+                        <span>En Parrilla</span>
+                        <span id="col-parrilla-badge" class="text-xs font-bold">0</span>
+                    </h3>
+                    <div id="cook-col-parrilla" class="space-y-3"></div>
+                </div>
+
+                <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 space-y-3">
+                    <h3 class="font-semibold text-sm text-emerald-900 flex justify-between px-1">
+                        <span>Listas</span>
+                        <span id="col-lista-badge" class="text-xs font-bold">0</span>
+                    </h3>
+                    <div id="cook-col-lista" class="space-y-3"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tickets -->
+    <div id="tickets-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/70 backdrop-blur-xs">
+        <div class="bg-cream rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-charcoal/10 pb-3">
+                <h3 class="font-display font-bold text-xl text-charcoal">Comprobante de Orden</h3>
+                <button onclick="closeTicketsModal()" class="p-1.5 rounded-lg hover:bg-creamDark">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="print-tickets-area" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div id="ticket-cliente-box" class="bg-white p-5 rounded-xl border border-dashed border-charcoal/30 font-mono text-xs space-y-2"></div>
+                <div id="ticket-cocina-box" class="bg-creamDark/20 p-5 rounded-xl border border-dashed border-terracotta/40 font-mono text-xs space-y-2"></div>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="window.print()" class="flex-1 py-3 bg-charcoal text-cream font-semibold text-sm rounded-xl">Imprimir</button>
+                <button onclick="closeTicketsModal()" class="px-6 py-3 bg-creamDark text-charcoal font-semibold text-sm rounded-xl">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-cream px-5 py-3 rounded-xl shadow-xl text-xs font-medium transition-all duration-300 opacity-0 pointer-events-none translate-y-3">
+        <span id="toast-msg"></span>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBcl1GpDQYg-SiPpDQgdUD9HO1h4_o0N-s",
+            authDomain: "brasa-y-bollo.firebaseapp.com",
+            projectId: "brasa-y-bollo",
+            storageBucket: "brasa-y-bollo.firebasestorage.app",
+            messagingSenderId: "278479489432",
+            appId: "1:278479489432:web:bd9cf6c558db047e63c3ed",
+            measurementId: "G-915C0ES3B6"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const STAFF_USERS = [
+            { email: 'admin@brasaybollo.mx', pass: 'admin123', role: 'Administrador', name: 'Caja Principal' },
+            { email: 'cocina@brasaybollo.mx', pass: 'cocina123', role: 'Cocinero', name: 'Estación Parrilla' }
+        ];
+
+        const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect fill='%2346382F' width='600' height='400'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%23ECDEB9' font-family='sans-serif' font-weight='bold' font-size='24'%3EBRASA %26 BOLLO%3C/text%3E%3C/svg%3E";
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                name: 'Clásica Americana',
+                category: 'Hamburguesas Clásicas',
+                price: 135.00,
+                featured: true,
+                badge: 'La de la Casa',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Carne de res 180g, queso cheddar, lechuga, tomate, cebolla, pepinillos y aderezo especial.'
+            },
+            {
+                id: 2,
+                name: 'Doble Queso & Tocino',
+                category: 'Hamburguesas Especiales',
+                price: 179.00,
+                featured: true,
+                badge: 'Más Pedida',
+                image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Doble carne smash 360g, doble cheddar madurado, tocino ahumado y alioli de ajo rostizado.'
+            },
+            {
+                id: 3,
+                name: 'BBQ Ahumada Crunch',
+                category: 'Hamburguesas Especiales',
+                price: 169.00,
+                featured: true,
+                badge: 'Especial Parrilla',
+                image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Carne 200g al carbón, queso gouda, aros de cebolla, tocino y salsa BBQ de la casa.'
+            },
+            {
+                id: 4,
+                name: 'Veggie Portobello',
+                category: 'Hamburguesas Clásicas',
+                price: 149.00,
+                featured: false,
+                badge: 'Vegetariana',
+                image: 'https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Portobello asado y quinoa, aguacate fresco, arúgula y alioli de hierbas finas.'
+            },
+            {
+                id: 5,
+                name: 'Papas Rústicas al Romero',
+                category: 'Acompañamientos',
+                price: 65.00,
+                featured: false,
+                badge: 'Guarnición',
+                image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Papas cortadas a mano con piel, sal de mar y romero fresco.'
+            },
+            {
+                id: 6,
+                name: 'Aros de Cebolla',
+                category: 'Acompañamientos',
+                price: 75.00,
+                featured: false,
+                badge: 'Al Centro',
+                image: 'https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Aros de cebolla dulce crujientes acompañados de aderezo ranch.'
+            },
+            {
+                id: 7,
+                name: 'Malteada Vainilla Caramelo',
+                category: 'Bebidas y Malteadas',
+                price: 85.00,
+                featured: true,
+                badge: 'Postre',
+                image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Helado artesanal de vainilla, leche entera, crema batida y caramelo salado.'
+            },
+            {
+                id: 8,
+                name: 'Limonada con Hierbabuena',
+                category: 'Bebidas y Malteadas',
+                price: 50.00,
+                featured: false,
+                badge: 'Natural',
+                image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80',
+                ingredients: 'Jugo de limón recién exprimido, hojas de hierbabuena y agua mineral.'
+            }
+        ];
+
+        const state = {
+            products: [...DEFAULT_PRODUCTS],
+            orders: [],
+            session: JSON.parse(sessionStorage.getItem('bb_session')) || null,
+            carouselIndex: 0,
+            carouselTimer: null,
+            publicCart: [],
+            publicPayment: '',
+            publicCategory: 'Todas',
+            posItems: [],
+            posPayment: '',
+            posCategory: 'Todas',
+            knownReadyCount: 0,
+            seeded: false
+        };
+
+        function initFirestoreListeners() {
+            onSnapshot(query(collection(db, "products"), orderBy("id", "asc")), async (snap) => {
+                if (snap.empty && !state.seeded) {
+                    state.seeded = true;
+                    for (const p of DEFAULT_PRODUCTS) {
+                        await setDoc(doc(db, "products", String(p.id)), p);
+                    }
+                    return;
+                }
+                if (!snap.empty) {
+                    state.products = snap.docs.map(d => d.data());
+                    renderHeroCarousel();
+                    renderPublicMenu();
+                    refreshStaffViews(false);
+                }
+            });
+
+            onSnapshot(query(collection(db, "orders"), orderBy("id", "desc")), (snap) => {
+                state.orders = snap.docs.map(d => d.data());
+                refreshStaffViews(true);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) window.lucide.createIcons();
+            renderHeroCarousel();
+            startCarouselAutoplay();
+            renderPublicMenu();
+            initFirestoreListeners();
+            if (state.session) initSessionUI(state.session);
+        });
+
+        // Carrusel
+        function getFeatured() {
+            const featured = state.products.filter(p => p.featured);
+            return featured.length ? featured : state.products.slice(0, 4);
+        }
+
+        function renderHeroCarousel() {
+            const slides = getFeatured();
+            if (state.carouselIndex >= slides.length) state.carouselIndex = 0;
+
+            const track = document.getElementById('hero-carousel-track');
+            const dots = document.getElementById('hero-carousel-dots');
+            const card = document.getElementById('hero-active-card');
+            const current = slides[state.carouselIndex];
+
+            track.innerHTML = slides.map((item, idx) => `
+                <div class="absolute inset-0 transition-opacity duration-700 ${idx === state.carouselIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'}">
+                    <img src="${item.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${item.name}" class="w-full h-full object-cover">
+                </div>
+            `).join('');
+
+            if (card && current) {
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-mustard text-charcoal font-bold text-[11px] uppercase tracking-wider">${current.badge || 'Especial'}</span>
+                        <span class="text-xs text-creamDark">${current.category}</span>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-2xl text-cream">${current.name}</h2>
+                        <p class="text-xs text-cream/75 line-clamp-2 mt-1">${current.ingredients}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-white/10">
+                        <span class="font-display font-black text-2xl text-mustard">$${Number(current.price).toFixed(2)}</span>
+                        <button onclick="addPublicToCart(${current.id})" class="px-4 py-2 bg-terracotta hover:bg-terracottaHover text-white font-semibold text-xs rounded-lg transition-colors">
+                            Agregar
+                        </button>
+                    </div>
+                `;
+            }
+
+            dots.innerHTML = slides.map((_, idx) => `
+                <button onclick="goToSlide(${idx})" class="h-1.5 rounded-full transition-all ${idx === state.carouselIndex ? 'w-6 bg-mustard' : 'w-1.5 bg-white/40'}"></button>
+            `).join('');
+        }
+
+        function moveCarousel(step) {
+            const total = getFeatured().length;
+            state.carouselIndex = (state.carouselIndex + step + total) % total;
+            renderHeroCarousel();
+            startCarouselAutoplay();
+        }
+
+        function goToSlide(idx) {
+            state.carouselIndex = idx;
+            renderHeroCarousel();
+            startCarouselAutoplay();
+        }
+
+        function startCarouselAutoplay() {
+            clearInterval(state.carouselTimer);
+            state.carouselTimer = setInterval(() => {
+                const total = getFeatured().length;
+                if (total > 1) {
+                    state.carouselIndex = (state.carouselIndex + 1) % total;
+                    renderHeroCarousel();
+                }
+            }, 5500);
+        }
+
+        // Menú Público y Carrito
+        function renderPublicMenu() {
+            const categories = ['Todas', ...new Set(state.products.map(p => p.category))];
+            document.getElementById('public-category-tabs').innerHTML = categories.map(cat => `
+                <button onclick="setPublicCategory('${cat}')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${state.publicCategory === cat ? 'bg-charcoal text-cream' : 'bg-cream text-charcoal border border-charcoal/10 hover:bg-mustard/25'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            const items = state.publicCategory === 'Todas'
+                ? state.products
+                : state.products.filter(p => p.category === state.publicCategory);
+
+            document.getElementById('public-menu-grid').innerHTML = items.map(p => `
+                <article class="group bg-cream rounded-2xl border border-charcoal/10 overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="relative h-44 bg-creamDark overflow-hidden">
+                            <img src="${p.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute bottom-2.5 right-2.5 font-display font-bold text-sm px-2.5 py-1 rounded-lg bg-charcoal/90 text-mustard">
+                                $${Number(p.price).toFixed(2)}
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-brownDark">${p.category}</span>
+                            <h3 class="font-display font-bold text-lg text-charcoal mt-0.5">${p.name}</h3>
+                            <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">${p.ingredients}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <button onclick="addPublicToCart(${p.id})" class="w-full py-2.5 bg-creamDark/70 hover:bg-terracotta hover:text-white text-charcoal text-xs font-semibold rounded-xl transition-colors">
+                            Agregar a la orden
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function setPublicCategory(cat) {
+            state.publicCategory = cat;
+            renderPublicMenu();
+        }
+
+        function togglePublicCart(open) {
+            const drawer = document.getElementById('public-cart-drawer');
+            drawer.classList.toggle('hidden', !open);
+            drawer.classList.toggle('flex', open);
+            if (open) renderPublicCart();
+        }
+
+        function addPublicToCart(id) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            const found = state.publicCart.find(i => i.productId === id);
+            if (found) found.qty++;
+            else state.publicCart.push({ productId: prod.id, name: prod.name, price: Number(prod.price), qty: 1, notes: '' });
+            document.getElementById('public-cart-badge').textContent = state.publicCart.reduce((s, i) => s + i.qty, 0);
+            showToast(`${prod.name} agregado`);
+        }
+
+        function updatePublicItemQty(idx, delta) {
+            state.publicCart[idx].qty += delta;
+            if (state.publicCart[idx].qty <= 0) state.publicCart.splice(idx, 1);
+            document.getElementById('public-cart-badge').textContent = state.publicCart.reduce((s, i) => s + i.qty, 0);
+            renderPublicCart();
+        }
+
+        function updatePublicItemNote(idx, val) {
+            state.publicCart[idx].notes = val;
+        }
+
+        function selectPublicPayment(method) {
+            state.publicPayment = method;
+            document.querySelectorAll('.pub-pay-btn').forEach(btn => {
+                const active = btn.dataset.pubpay === method;
+                btn.className = active
+                    ? 'pub-pay-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-charcoal text-cream'
+                    : 'pub-pay-btn py-2.5 px-2 rounded-xl text-xs font-semibold bg-creamDark/40 border border-charcoal/15';
+            });
+        }
+
+        function renderPublicCart() {
+            const container = document.getElementById('public-cart-items');
+            const total = state.publicCart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('public-cart-total').textContent = `$${total.toFixed(2)} MXN`;
+
+            if (!state.publicCart.length) {
+                container.innerHTML = `<p class="text-xs text-charcoal/50 text-center py-8">Aún no has agregado platillos.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.publicCart.map((item, idx) => `
+                <div class="p-3 rounded-xl border border-charcoal/10 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="font-semibold text-xs">${item.name}</p>
+                            <p class="text-[11px] font-bold text-terracotta">$${(item.price * item.qty).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updatePublicItemQty(${idx}, -1)" class="w-6 h-6 bg-creamDark rounded text-xs font-bold">-</button>
+                            <span class="text-xs font-bold">${item.qty}</span>
+                            <button onclick="updatePublicItemQty(${idx}, 1)" class="w-6 h-6 bg-creamDark rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <input type="text" value="${item.notes}" oninput="updatePublicItemNote(${idx}, this.value)" placeholder="Indicaciones (ej. Sin cebolla, término 3/4)" class="w-full px-2.5 py-1.5 rounded-lg bg-creamDark/25 border border-charcoal/10 text-[11px]">
+                </div>
+            `).join('');
+        }
+
+        async function submitPublicOrder() {
+            if (!state.publicCart.length) return showToast('Agrega al menos un producto');
+            const customer = document.getElementById('public-customer-name').value.trim();
+            if (!customer) return showToast('Indica tu nombre o número de mesa');
+            if (!state.publicPayment) return showToast('Selecciona un método de pago');
+
+            const now = new Date();
+            const orderId = Date.now();
+            const order = {
+                id: orderId,
+                folio: `BB-${String(state.orders.length + 101).padStart(4, '0')}`,
+                origin: 'Web',
+                customer,
+                paymentMethod: state.publicPayment,
+                total: state.publicCart.reduce((s, i) => s + i.price * i.qty, 0),
+                status: 'Recibida',
+                dateISO: now.toISOString().slice(0, 10),
+                timeStr: now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+                dateTimeFull: now.toLocaleString('es-MX'),
+                items: JSON.parse(JSON.stringify(state.publicCart))
+            };
+
+            await setDoc(doc(db, "orders", String(orderId)), order);
+            state.publicCart = [];
+            state.publicPayment = '';
+            document.getElementById('public-customer-name').value = '';
+            document.getElementById('public-cart-badge').textContent = '0';
+            selectPublicPayment('');
+            togglePublicCart(false);
+            openTicketsModal(order);
+        }
+
+        // Sesión y Navegación Interna
+        function openStaffLoginModal() {
+            const m = document.getElementById('staff-login-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeStaffLoginModal() {
+            const m = document.getElementById('staff-login-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function quickFill(email, pass) {
+            document.getElementById('auth-user').value = email;
+            document.getElementById('auth-pass').value = pass;
+        }
+
+        function handleRoleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-user').value.trim().toLowerCase();
+            const pass = document.getElementById('auth-pass').value;
+            const user = STAFF_USERS.find(u => u.email === email && u.pass === pass);
+            if (!user) return showToast('Credenciales incorrectas');
+
+            state.session = user;
+            sessionStorage.setItem('bb_session', JSON.stringify(user));
+            closeStaffLoginModal();
+            initSessionUI(user);
+        }
+
+        function initSessionUI(user) {
+            document.getElementById('public-site-wrapper').classList.add('hidden');
+            document.getElementById('staff-app-shell').classList.remove('hidden');
+            document.getElementById('header-role-badge').textContent = user.name;
+
+            const isAdmin = user.role === 'Administrador';
+            document.getElementById('admin-nav').classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-nav-mobile').classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-interface').classList.toggle('hidden', !isAdmin);
+            document.getElementById('cook-interface').classList.toggle('hidden', isAdmin);
+
+            if (isAdmin) {
+                state.knownReadyCount = state.orders.filter(o => o.status === 'Lista').length;
+                switchAdminView('pos');
+            } else {
+                renderCookBoard();
+            }
+        }
+
+        function logoutRole() {
+            state.session = null;
+            sessionStorage.removeItem('bb_session');
+            document.getElementById('staff-app-shell').classList.add('hidden');
+            document.getElementById('public-site-wrapper').classList.remove('hidden');
+        }
+
+        function refreshStaffViews(fromSnapshot) {
+            if (!state.session) return;
+            if (state.session.role === 'Administrador') {
+                updateAdminKPIs(fromSnapshot);
+                renderPOSCatalog();
+                renderAdminMonitor();
+                renderCatalogAdmin();
+                renderReports();
+            } else {
+                renderCookBoard();
+            }
+        }
+
+        function switchAdminView(view) {
+            ['pos', 'monitor', 'catalog', 'reports'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+            });
+            document.querySelectorAll('.admin-tab').forEach(btn => {
+                const active = btn.dataset.view === view;
+                btn.className = active
+                    ? 'admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-terracotta text-white'
+                    : 'admin-tab px-4 py-2 rounded-lg text-sm font-semibold text-cream/80 hover:bg-white/10';
+            });
+            refreshStaffViews(false);
+        }
+
+        function updateAdminKPIs(fromSnapshot) {
+    const active = state.orders.filter(o => o.status === 'Recibida' || o.status === 'En Parrilla').length;
+    const ready = state.orders.filter(o => o.status === 'Lista').length;
+    const today = new Date().toISOString().slice(0, 10);
+    const delivered = state.orders.filter(o => o.status === 'Entregada' && o.dateISO === today).length;
+    const sales = state.orders.filter(o => o.dateISO === today).reduce((s, o) => s + Number(o.total), 0);
+
+    document.getElementById('kpi-active').textContent = active;
+    document.getElementById('kpi-ready').textContent = ready;
+    document.getElementById('kpi-delivered').textContent = delivered;
+    document.getElementById('kpi-sales').textContent = `$${sales.toFixed(2)}`;
+
+    const badge = document.getElementById('ready-alert-badge');
+    const banner = document.getElementById('admin-ready-banner');
+    badge.classList.toggle('hidden', ready === 0);
+    banner.classList.toggle('hidden', ready === 0);
+    badge.textContent = ready;
+
+    if (fromSnapshot && ready > state.knownReadyCount) {
+        showToast('Nueva orden lista en cocina');
+    }
+    state.knownReadyCount = ready;
+}
+
+        // POS Caja
+        function renderPOSCatalog() {
+            const categories = ['Todas', ...new Set(state.products.map(p => p.category))];
+            document.getElementById('pos-category-tabs').innerHTML = categories.map(cat => `
+                <button onclick="setPOSCategory('${cat}')" class="px-3 py-1 rounded-lg text-xs font-semibold ${state.posCategory === cat ? 'bg-charcoal text-cream' : 'bg-creamDark/60 text-charcoal'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            const filtered = state.posCategory === 'Todas' ? state.products : state.products.filter(p => p.category === state.posCategory);
+            document.getElementById('pos-products-grid').innerHTML = filtered.map(p => `
+                <div onclick="addProductToOrder(${p.id})" class="cursor-pointer p-3.5 rounded-xl border border-charcoal/10 hover:border-terracotta transition-colors flex gap-3 items-center">
+                    <img src="${p.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <h4 class="font-bold text-sm text-charcoal truncate">${p.name}</h4>
+                        <p class="text-[11px] text-charcoal/60 line-clamp-2">${p.ingredients}</p>
+                        <span class="font-display font-bold text-sm text-terracotta block mt-1">$${Number(p.price).toFixed(2)}</span>
+                    </div>
+                </div>
+            `).join('');
+            renderCurrentOrder();
+        }
+
+        function setPOSCategory(cat) {
+            state.posCategory = cat;
+            renderPOSCatalog();
+        }
+
+        function addProductToOrder(id) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+            const found = state.posItems.find(i => i.productId === id);
+            if (found) found.qty++;
+            else state.posItems.push({ productId: prod.id, name: prod.name, price: Number(prod.price), qty: 1, notes: '' });
+            renderCurrentOrder();
+        }
+
+        function updateOrderItemQty(idx, delta) {
+            state.posItems[idx].qty += delta;
+            if (state.posItems[idx].qty <= 0) state.posItems.splice(idx, 1);
+            renderCurrentOrder();
+        }
+
+        function updateOrderItemNote(idx, val) {
+            state.posItems[idx].notes = val;
+        }
+
+        function selectPaymentMethod(method) {
+            state.posPayment = method;
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                const active = btn.dataset.pay === method;
+                btn.className = active
+                    ? 'pay-btn py-2 rounded-lg text-xs font-bold bg-charcoal text-cream'
+                    : 'pay-btn py-2 rounded-lg text-xs font-semibold bg-cream border border-charcoal/15';
+            });
+        }
+
+        function clearCurrentOrder() {
+            state.posItems = [];
+            state.posPayment = '';
+            document.getElementById('order-customer').value = '';
+            selectPaymentMethod('');
+            renderCurrentOrder();
+        }
+
+        function renderCurrentOrder() {
+            const container = document.getElementById('pos-order-items');
+            document.getElementById('pos-items-count').textContent = state.posItems.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('pos-total').textContent = `$${state.posItems.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2)} MXN`;
+
+            if (!state.posItems.length) {
+                container.innerHTML = `<p class="text-xs text-charcoal/50 text-center py-6">Selecciona productos para iniciar el pedido.</p>`;
+                return;
+            }
+
+            container.innerHTML = state.posItems.map((item, idx) => `
+                <div class="bg-cream p-3 rounded-xl border border-charcoal/10 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-semibold text-xs">${item.name} ($${(item.price * item.qty).toFixed(2)})</span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateOrderItemQty(${idx}, -1)" class="w-6 h-6 bg-creamDark rounded text-xs font-bold">-</button>
+                            <span class="text-xs font-bold">${item.qty}</span>
+                            <button onclick="updateOrderItemQty(${idx}, 1)" class="w-6 h-6 bg-creamDark rounded text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                    <input type="text" value="${item.notes}" oninput="updateOrderItemNote(${idx}, this.value)" placeholder="Observaciones..." class="w-full px-2.5 py-1 rounded bg-creamDark/25 border border-charcoal/10 text-[11px]">
+                </div>
+            `).join('');
+        }
+
+        async function confirmAndSendOrder() {
+            if (!state.posItems.length) return showToast('La orden está vacía');
+            if (!state.posPayment) return showToast('Selecciona forma de pago');
+
+            const now = new Date();
+            const orderId = Date.now();
+            const order = {
+                id: orderId,
+                folio: `BB-${String(state.orders.length + 101).padStart(4, '0')}`,
+                origin: 'Mostrador',
+                customer: document.getElementById('order-customer').value.trim() || 'Mostrador',
+                paymentMethod: state.posPayment,
+                total: state.posItems.reduce((s, i) => s + i.price * i.qty, 0),
+                status: 'Recibida',
+                dateISO: now.toISOString().slice(0, 10),
+                timeStr: now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+                dateTimeFull: now.toLocaleString('es-MX'),
+                items: JSON.parse(JSON.stringify(state.posItems))
+            };
+
+            await setDoc(doc(db, "orders", String(orderId)), order);
+            openTicketsModal(order);
+            clearCurrentOrder();
+        }
+
+        // Tickets
+        function openTicketsModal(order) {
+            document.getElementById('ticket-cliente-box').innerHTML = `
+                <div class="text-center border-b border-charcoal/20 pb-2">
+                    <p class="font-bold text-sm">BRASA &amp; BOLLO</p>
+                    <p class="text-[10px]">COPIA CLIENTE</p>
+                </div>
+                <p><strong>Folio:</strong> ${order.folio}</p>
+                <p><strong>Cliente:</strong> ${order.customer}</p>
+                <p><strong>Fecha:</strong> ${order.dateTimeFull}</p>
+                <div class="border-y border-charcoal/20 py-2 space-y-1">
+                    ${order.items.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name}</span><span>$${(i.price * i.qty).toFixed(2)}</span></div>`).join('')}
+                </div>
+                <div class="flex justify-between font-bold text-sm">
+                    <span>TOTAL</span>
+                    <span>$${Number(order.total).toFixed(2)} MXN</span>
+                </div>
+                <p><strong>Pago:</strong> ${order.paymentMethod}</p>
+            `;
+
+            document.getElementById('ticket-cocina-box').innerHTML = `
+                <div class="text-center border-b border-terracotta/40 pb-2">
+                    <p class="font-bold text-sm text-terracotta">COMANDA PARRILLA</p>
+                    <p class="text-[10px]">COPIA COCINA</p>
+                </div>
+                <div class="flex justify-between font-bold">
+                    <span>${order.folio}</span>
+                    <span>${order.timeStr}</span>
+                </div>
+                <p><strong>Para:</strong> ${order.customer}</p>
+                <div class="border-t border-terracotta/40 pt-2 space-y-2">
+                    ${order.items.map(i => `<div><strong>${i.qty}x ${i.name}</strong><p class="text-[11px] text-terracotta">${i.notes || 'Estándar'}</p></div>`).join('')}
+                </div>
+            `;
+
+            const m = document.getElementById('tickets-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeTicketsModal() {
+            const m = document.getElementById('tickets-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // Cocina & Monitor
+        function renderCookBoard() {
+            const recibidas = state.orders.filter(o => o.status === 'Recibida');
+            const parrilla = state.orders.filter(o => o.status === 'En Parrilla');
+            const listas = state.orders.filter(o => o.status === 'Lista');
+
+            document.getElementById('cook-pending-count').textContent = recibidas.length;
+            document.getElementById('cook-grill-count').textContent = parrilla.length;
+            document.getElementById('col-recibida-badge').textContent = recibidas.length;
+            document.getElementById('col-parrilla-badge').textContent = parrilla.length;
+            document.getElementById('col-lista-badge').textContent = listas.length;
+
+            const renderCards = (list, status) => list.length ? list.map(o => `
+                <div class="bg-cream p-4 rounded-xl border border-charcoal/15 space-y-2.5">
+                    <div class="flex justify-between items-center border-b border-charcoal/10 pb-2">
+                        <span class="font-display font-bold text-base text-terracotta">${o.folio}</span>
+                        <span class="text-[11px] font-medium text-charcoal/70">${o.timeStr} • ${o.customer}</span>
+                    </div>
+                    <div class="space-y-1.5">
+                        ${o.items.map(i => `<div class="text-xs"><strong>${i.qty}x ${i.name}</strong>${i.notes ? `<span class="block text-terracotta font-semibold">${i.notes}</span>` : ''}</div>`).join('')}
+                    </div>
+                    ${status === 'Recibida' ? `<button onclick="advanceOrderStatus(${o.id}, 'En Parrilla')" class="w-full py-2 bg-mustard text-charcoal font-bold text-xs rounded-lg">Pasar a Parrilla</button>` : ''}
+                    ${status === 'En Parrilla' ? `<button onclick="advanceOrderStatus(${o.id}, 'Lista')" class="w-full py-2 bg-emerald-700 text-white font-bold text-xs rounded-lg">Marcar Lista</button>` : ''}
+                </div>
+            `).join('') : `<p class="text-xs text-charcoal/40 text-center py-6">Sin órdenes</p>`;
+
+            document.getElementById('cook-col-recibida').innerHTML = renderCards(recibidas, 'Recibida');
+            document.getElementById('cook-col-parrilla').innerHTML = renderCards(parrilla, 'En Parrilla');
+            document.getElementById('cook-col-lista').innerHTML = renderCards(listas, 'Lista');
+        }
+
+        async function advanceOrderStatus(id, status) {
+            await updateDoc(doc(db, "orders", String(id)), { status });
+        }
+
+        function renderAdminMonitor() {
+            const pending = state.orders.filter(o => o.status !== 'Entregada');
+            const container = document.getElementById('admin-active-orders-grid');
+            if (!pending.length) {
+                container.innerHTML = `<p class="col-span-full text-center py-10 text-xs text-charcoal/50">No hay órdenes activas.</p>`;
+                return;
+            }
+            container.innerHTML = pending.map(o => `
+                <div class="p-5 rounded-2xl border ${o.status === 'Lista' ? 'bg-emerald-50 border-emerald-500' : 'border-charcoal/10'} space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="font-display font-bold text-lg">${o.folio}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${o.status === 'Lista' ? 'bg-emerald-600 text-white' : 'bg-creamDark'}">${o.status}</span>
+                    </div>
+                    <p class="text-xs text-charcoal/70">${o.customer} • ${o.timeStr}</p>
+                    <ul class="text-xs space-y-1 border-y border-charcoal/10 py-2">
+                        ${o.items.map(i => `<li>${i.qty}x ${i.name}</li>`).join('')}
+                    </ul>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-sm">$${Number(o.total).toFixed(2)}</span>
+                        <button onclick="confirmOrderDelivery(${o.id})" class="px-3.5 py-1.5 bg-charcoal hover:bg-terracotta text-cream text-xs font-semibold rounded-lg">Entregar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function confirmOrderDelivery(id) {
+            await updateDoc(doc(db, "orders", String(id)), { status: 'Entregada' });
+            showToast('Orden entregada');
+        }
+
+        // Catálogo Admin
+        async function saveProduct(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('prod-id').value;
+            const prodId = idVal ? Number(idVal) : Date.now();
+            const data = {
+                id: prodId,
+                name: document.getElementById('prod-name').value.trim(),
+                category: document.getElementById('prod-category').value,
+                price: parseFloat(document.getElementById('prod-price').value),
+                image: document.getElementById('prod-image').value.trim() || FALLBACK_IMG,
+                featured: document.getElementById('prod-featured').checked,
+                badge: document.getElementById('prod-featured').checked ? 'Especial' : '',
+                ingredients: document.getElementById('prod-ingredients').value.trim()
+            };
+            await setDoc(doc(db, "products", String(prodId)), data);
+            resetProductForm();
+            showToast('Catálogo actualizado');
+        }
+
+        function editProduct(id) {
+            const p = state.products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('catalog-form-title').textContent = 'Editar Producto';
+            document.getElementById('prod-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-image').value = p.image.startsWith('data:') ? '' : p.image;
+            document.getElementById('prod-featured').checked = Boolean(p.featured);
+            document.getElementById('prod-ingredients').value = p.ingredients;
+        }
+
+        async function deleteProduct(id) {
+            await deleteDoc(doc(db, "products", String(id)));
+            showToast('Producto eliminado');
+        }
+
+        function resetProductForm() {
+            document.getElementById('catalog-form-title').textContent = 'Agregar Producto';
+            ['prod-id', 'prod-name', 'prod-price', 'prod-image', 'prod-ingredients'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('prod-featured').checked = false;
+        }
+
+        function renderCatalogAdmin() {
+            document.getElementById('catalog-admin-list').innerHTML = state.products.map(p => `
+                <div class="p-4 rounded-xl border border-charcoal/10 flex flex-col justify-between gap-3">
+                    <div class="flex gap-3">
+                        <img src="${p.image || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                        <div>
+                            <span class="text-[10px] font-semibold text-brownDark">${p.category}</span>
+                            <h4 class="font-bold text-sm">${p.name} — $${Number(p.price).toFixed(2)}</h4>
+                            <p class="text-xs text-charcoal/65 line-clamp-2">${p.ingredients}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="editProduct(${p.id})" class="flex-1 py-1.5 bg-creamDark/60 text-xs font-semibold rounded-lg">Editar</button>
+                        <button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 text-terracotta text-xs font-semibold rounded-lg hover:bg-terracotta/10">Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Reportes
+        function renderReports() {
+            const from = document.getElementById('report-date-from').value;
+            const to = document.getElementById('report-date-to').value;
+            const filtered = state.orders.filter(o => (!from || o.dateISO >= from) && (!to || o.dateISO <= to));
+
+            document.getElementById('rep-total-sales').textContent = `$${filtered.reduce((s, o) => s + Number(o.total), 0).toFixed(2)}`;
+            document.getElementById('rep-total-orders').textContent = filtered.length;
+            document.getElementById('rep-cash').textContent = `$${filtered.filter(o => o.paymentMethod === 'Efectivo').reduce((s, o) => s + Number(o.total), 0).toFixed(2)}`;
+            document.getElementById('rep-digital').textContent = `$${filtered.filter(o => o.paymentMethod !== 'Efectivo').reduce((s, o) => s + Number(o.total), 0).toFixed(2)}`;
+
+            document.getElementById('reports-table-body').innerHTML = filtered.length ? filtered.map(o => `
+                <tr class="text-xs">
+                    <td class="p-3.5 font-bold text-terracotta">${o.folio}</td>
+                    <td class="p-3.5">${o.origin}</td>
+                    <td class="p-3.5">${o.dateTimeFull}</td>
+                    <td class="p-3.5">${o.customer}</td>
+                    <td class="p-3.5">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</td>
+                    <td class="p-3.5">${o.paymentMethod}</td>
+                    <td class="p-3.5">${o.status}</td>
+                    <td class="p-3.5 text-right font-bold">$${Number(o.total).toFixed(2)}</td>
+                    <td class="p-3.5 text-center">
+                        <button onclick='openTicketsModal(${JSON.stringify(o)})' class="underline font-semibold">Ver</button>
+                    </td>
+                </tr>
+            `).join('') : `<tr><td colspan="9" class="p-6 text-center text-xs text-charcoal/50">Sin registros</td></tr>`;
+        }
+
+        function clearReportDates() {
+            document.getElementById('report-date-from').value = '';
+            document.getElementById('report-date-to').value = '';
+            renderReports();
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2800);
+        }
+
+        Object.assign(window, {
+            moveCarousel, goToSlide, setPublicCategory, togglePublicCart, addPublicToCart,
+            updatePublicItemQty, updatePublicItemNote, selectPublicPayment, submitPublicOrder,
+            openStaffLoginModal, closeStaffLoginModal, quickFill, handleRoleLogin, logoutRole,
+            switchAdminView, setPOSCategory, addProductToOrder, updateOrderItemQty,
+            updateOrderItemNote, selectPaymentMethod, clearCurrentOrder, confirmAndSendOrder,
+            openTicketsModal, closeTicketsModal, advanceOrderStatus, confirmOrderDelivery,
+            saveProduct, editProduct, deleteProduct, resetProductForm, renderReports, clearReportDates
+        });
+    </script>
+</body>
+</html>
