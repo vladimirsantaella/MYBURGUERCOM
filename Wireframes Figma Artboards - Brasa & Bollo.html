@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRASA & BOLLO - Wireframes para Figma (Artboards)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#E5E7EB] text-[#111827] font-sans antialiased">
+
+    <!-- ========================================================================= -->
+    <!-- LIENZO MAESTRO PARA FIGMA (1440px, SIN STICKY, SIN HIDDEN, AUTO-LAYOUT)   -->
+    <!-- ========================================================================= -->
+    <div id="figma-canvas-root" class="w-[1440px] mx-auto p-[60px] flex flex-col gap-[80px]">
+
+        <!-- Encabezado Técnico del Documento en Figma -->
+        <div class="w-[1280px] mx-auto bg-[#FFFFFF] border-2 border-[#111827] p-6 flex items-center justify-between">
+            <div class="flex flex-col gap-1">
+                <span class="font-mono text-xs font-bold uppercase text-[#6B7280]">UX BLUEPRINT • SISTEMA DE DISEÑO LOW/MID-FIDELITY</span>
+                <h1 class="text-2xl font-bold text-[#111827]">BRASA &amp; BOLLO — Plataforma Web Pública &amp; Sistema POS</h1>
+            </div>
+            <div class="font-mono text-xs text-right text-[#374151] flex flex-col gap-1">
+                <span>6 ARTBOARDS DESPLEGADOS</span>
+                <span>WEB (1280px) • TABLET POS/KDS (1024px)</span>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- FRAME 1 (1280px): 01 - SITIO WEB PÚBLICO (LANDING COMPLETA)           -->
+        <!-- ===================================================================== -->
+        <section id="frame-01-web-publica" class="w-[1280px] mx-auto flex flex-col gap-3">
+            <!-- Etiqueta de Frame para Figma -->
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-[#111827]">
+                <span>FRAME 01 / 1280px — 01 - Sitio Web Público (Landing, Hero Carrusel, Menú 4 columnas, Nosotros y Footer)</span>
+                <span class="text-[#6B7280]">1280 × AUTO</span>
+            </div>
+
+            <!-- Artboard Principal -->
+            <div class="w-[1280px] bg-[#FFFFFF] border-2 border-[#111827] flex flex-col">
+                
+                <!-- 1.1 Navbar Pública -->
+                <header class="w-full px-8 h-20 bg-[#FFFFFF] border-b border-[#9CA3AF] flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-[#F3F4F6] border border-[#9CA3AF] flex items-center justify-center relative">
+                            <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 44 44" fill="none">
+                                <line x1="0" y1="0" x2="44" y2="44" stroke-width="1"/>
+                                <line x1="44" y1="0" x2="0" y2="44" stroke-width="1"/>
+                            </svg>
+                            <span class="absolute font-mono text-[9px] font-bold bg-[#FFFFFF] px-1">LOGO</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-lg tracking-tight text-[#111827]">BRASA &amp; BOLLO</span>
+                            <span class="font-mono text-[10px] uppercase tracking-widest text-[#6B7280]">Fuego Artesanal</span>
+                        </div>
+                    </div>
+
+                    <nav class="flex items-center gap-8 text-sm font-medium text-[#374151]">
+                        <span class="font-bold text-[#111827] underline">Destacados</span>
+                        <span>Nuestro Menú</span>
+                        <span>Nosotros</span>
+                        <span>Sucursal</span>
+                    </nav>
+
+                    <div class="flex items-center gap-3 font-mono text-xs">
+                        <div class="px-4 py-2.5 bg-[#F3F4F6] border border-[#111827] font-bold text-[#111827] flex items-center gap-2">
+                            <span>🛒 Mi Pedido</span>
+                            <span class="px-1.5 py-0.5 bg-[#111827] text-[#FFFFFF] text-[10px]">0</span>
+                        </div>
+                        <div class="px-4 py-2.5 bg-[#111827] text-[#FFFFFF] font-bold">
+                            🔐 Acceso Personal
+                        </div>
+                    </div>
+                </header>
+
+                <!-- 1.2 Hero Principal + Carrusel de Productos Destacados -->
+                <div class="p-8 bg-[#FFFFFF]">
+                    <div class="w-full bg-[#F3F4F6] border-2 border-[#9CA3AF] p-10 flex flex-col gap-6">
+                        <div class="grid grid-cols-12 gap-8 items-center">
+                            <!-- Columna Izquierda (7 cols) -->
+                            <div class="col-span-7 flex flex-col gap-5">
+                                <div class="self-start px-3 py-1 bg-[#FFFFFF] border border-[#9CA3AF] font-mono text-xs font-bold text-[#374151]">
+                                    🔥 Carne 100% Angus • Pan Brioche Recién Horneado
+                                </div>
+                                <h2 class="text-4xl font-bold leading-tight text-[#111827]">
+                                    La hamburguesa artesanal que conecta directo con nuestra parrilla.
+                                </h2>
+                                <p class="text-sm text-[#4B5563] leading-relaxed">
+                                    Arma tu pedido en línea o en mostrador con instrucciones personalizadas. Tu orden viaja al instante a la Tableta de Caja y Cocina para prepararse al momento.
+                                </p>
+                                <div class="flex items-center gap-4 pt-2 font-mono text-xs">
+                                    <div class="px-7 py-3.5 bg-[#111827] text-[#FFFFFF] font-bold">
+                                        Ordenar Ahora
+                                    </div>
+                                    <div class="px-6 py-3.5 bg-[#FFFFFF] border border-[#111827] text-[#111827] font-bold">
+                                        🔐 Acceso Personal
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Columna Derecha (5 cols): Tarjeta Flotante Producto Destacado -->
+                            <div class="col-span-5 flex justify-end">
+                                <div class="w-full max-w-sm bg-[#FFFFFF] border-2 border-[#111827] p-5 flex flex-col gap-3">
+                                    <div class="flex items-center justify-between font-mono text-[11px]">
+                                        <span class="px-2.5 py-0.5 bg-[#E5E7EB] border border-[#9CA3AF] font-bold">Más Vendida 🔥</span>
+                                        <span class="text-[#6B7280]">Hamburguesas Especiales</span>
+                                    </div>
+                                    <!-- Placeholder Imagen Producto Carrusel -->
+                                    <div class="w-full h-36 bg-[#F3F4F6] border border-[#9CA3AF] relative flex items-center justify-center">
+                                        <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 320 144" fill="none">
+                                            <line x1="0" y1="0" x2="320" y2="144" stroke-width="1.2"/>
+                                            <line x1="320" y1="0" x2="0" y2="144" stroke-width="1.2"/>
+                                        </svg>
+                                        <span class="absolute bg-[#FFFFFF] px-2.5 py-1 border border-[#9CA3AF] font-mono text-[10px] font-bold">IMG PRODUCTO DESTACADO</span>
+                                    </div>
+                                    <div class="flex flex-col gap-1">
+                                        <h3 class="font-bold text-lg text-[#111827]">Doble Queso &amp; Tocino</h3>
+                                        <p class="text-xs text-[#4B5563]">Doble carne smash 360g, doble queso cheddar madurado, tocino ahumado y mayonesa de ajo.</p>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-3 border-t border-[#9CA3AF] font-mono">
+                                        <span class="font-bold text-xl text-[#111827]">$179.00</span>
+                                        <span class="px-4 py-2 bg-[#111827] text-[#FFFFFF] text-xs font-bold">+ Agregar a mi Orden</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controles Inferiores del Carrusel -->
+                        <div class="flex items-center justify-between pt-4 border-t border-dashed border-[#9CA3AF] font-mono text-xs">
+                            <span class="px-3 py-1 bg-[#FFFFFF] border border-[#9CA3AF]">❮ Anterior</span>
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-2 bg-[#111827]"></span>
+                                <span class="w-2 h-2 bg-[#9CA3AF]"></span>
+                                <span class="w-2 h-2 bg-[#9CA3AF]"></span>
+                                <span class="w-2 h-2 bg-[#9CA3AF]"></span>
+                            </div>
+                            <span class="px-3 py-1 bg-[#FFFFFF] border border-[#9CA3AF]">Siguiente ❯</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3 Catálogo Público (Menú 4 Columnas) -->
+                <div class="px-8 py-10 bg-[#F3F4F6] border-y border-[#9CA3AF] flex flex-col gap-6">
+                    <div class="flex items-end justify-between">
+                        <div class="flex flex-col gap-1">
+                            <span class="font-mono text-xs font-bold uppercase text-[#6B7280]">Catálogo Visual en Tiempo Real</span>
+                            <h2 class="text-3xl font-bold text-[#111827]">Nuestro Menú</h2>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-xs">
+                            <span class="px-4 py-2 bg-[#111827] text-[#FFFFFF] font-bold">Todas</span>
+                            <span class="px-4 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-[#374151]">Hamburguesas Clásicas</span>
+                            <span class="px-4 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-[#374151]">Hamburguesas Especiales</span>
+                            <span class="px-4 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-[#374151]">Acompañamientos</span>
+                            <span class="px-4 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-[#374151]">Bebidas</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid 4 Columnas -->
+                    <div class="grid grid-cols-4 gap-5">
+                        <!-- Producto 1 -->
+                        <div class="bg-[#FFFFFF] border border-[#9CA3AF] flex flex-col justify-between">
+                            <div>
+                                <div class="h-40 bg-[#E5E7EB] border-b border-[#9CA3AF] relative flex items-center justify-center">
+                                    <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 280 160" fill="none">
+                                        <line x1="0" y1="0" x2="280" y2="160" stroke-width="1"/>
+                                        <line x1="280" y1="0" x2="0" y2="160" stroke-width="1"/>
+                                    </svg>
+                                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#FFFFFF] border border-[#9CA3AF] font-mono text-[10px]">Clásicas</span>
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 bg-[#111827] text-[#FFFFFF] font-mono text-xs font-bold">$135.00</span>
+                                </div>
+                                <div class="p-4 flex flex-col gap-1.5">
+                                    <h3 class="font-bold text-base text-[#111827]">Clásica Americana</h3>
+                                    <p class="text-xs text-[#4B5563] leading-relaxed">Carne de res 180g, queso cheddar, lechuga, tomate, cebolla, pepinillos y salsa secreta.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 pt-0">
+                                <div class="w-full py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-xs font-bold">+ Agregar a mi Orden</div>
+                            </div>
+                        </div>
+
+                        <!-- Producto 2 -->
+                        <div class="bg-[#FFFFFF] border border-[#9CA3AF] flex flex-col justify-between">
+                            <div>
+                                <div class="h-40 bg-[#E5E7EB] border-b border-[#9CA3AF] relative flex items-center justify-center">
+                                    <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 280 160" fill="none">
+                                        <line x1="0" y1="0" x2="280" y2="160" stroke-width="1"/>
+                                        <line x1="280" y1="0" x2="0" y2="160" stroke-width="1"/>
+                                    </svg>
+                                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#FFFFFF] border border-[#9CA3AF] font-mono text-[10px]">Especiales</span>
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 bg-[#111827] text-[#FFFFFF] font-mono text-xs font-bold">$179.00</span>
+                                </div>
+                                <div class="p-4 flex flex-col gap-1.5">
+                                    <h3 class="font-bold text-base text-[#111827]">Doble Queso &amp; Tocino</h3>
+                                    <p class="text-xs text-[#4B5563] leading-relaxed">Doble carne smash 360g, doble queso cheddar madurado, tocino ahumado y mayonesa de ajo.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 pt-0">
+                                <div class="w-full py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-xs font-bold">+ Agregar a mi Orden</div>
+                            </div>
+                        </div>
+
+                        <!-- Producto 3 -->
+                        <div class="bg-[#FFFFFF] border border-[#9CA3AF] flex flex-col justify-between">
+                            <div>
+                                <div class="h-40 bg-[#E5E7EB] border-b border-[#9CA3AF] relative flex items-center justify-center">
+                                    <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 280 160" fill="none">
+                                        <line x1="0" y1="0" x2="280" y2="160" stroke-width="1"/>
+                                        <line x1="280" y1="0" x2="0" y2="160" stroke-width="1"/>
+                                    </svg>
+                                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#FFFFFF] border border-[#9CA3AF] font-mono text-[10px]">Acompañamientos</span>
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 bg-[#111827] text-[#FFFFFF] font-mono text-xs font-bold">$65.00</span>
+                                </div>
+                                <div class="p-4 flex flex-col gap-1.5">
+                                    <h3 class="font-bold text-base text-[#111827]">Papas Rústicas Romero</h3>
+                                    <p class="text-xs text-[#4B5563] leading-relaxed">Papas cortadas a mano con piel, sal de mar y romero fresco.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 pt-0">
+                                <div class="w-full py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-xs font-bold">+ Agregar a mi Orden</div>
+                            </div>
+                        </div>
+
+                        <!-- Producto 4 -->
+                        <div class="bg-[#FFFFFF] border border-[#9CA3AF] flex flex-col justify-between">
+                            <div>
+                                <div class="h-40 bg-[#E5E7EB] border-b border-[#9CA3AF] relative flex items-center justify-center">
+                                    <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 280 160" fill="none">
+                                        <line x1="0" y1="0" x2="280" y2="160" stroke-width="1"/>
+                                        <line x1="280" y1="0" x2="0" y2="160" stroke-width="1"/>
+                                    </svg>
+                                    <span class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-[#FFFFFF] border border-[#9CA3AF] font-mono text-[10px]">Bebidas</span>
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 bg-[#111827] text-[#FFFFFF] font-mono text-xs font-bold">$85.00</span>
+                                </div>
+                                <div class="p-4 flex flex-col gap-1.5">
+                                    <h3 class="font-bold text-base text-[#111827]">Malteada Vainilla Caramelo</h3>
+                                    <p class="text-xs text-[#4B5563] leading-relaxed">Helado artesanal de vainilla, leche entera, crema batida y caramelo salado.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 pt-0">
+                                <div class="w-full py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-xs font-bold">+ Agregar a mi Orden</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.4 Sección Nosotros (3 Columnas) -->
+                <div class="px-8 py-10 bg-[#FFFFFF] grid grid-cols-3 gap-6">
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-6 flex flex-col gap-2">
+                        <span class="font-mono text-sm font-bold">[ICONO 🥩]</span>
+                        <h3 class="font-bold text-lg text-[#111827]">Cortes Frescos Diarios</h3>
+                        <p class="text-xs text-[#4B5563] leading-relaxed">Preparamos nuestra mezcla de carne todos los días sin conservadores para garantizar jugosidad en cada bocado.</p>
+                    </div>
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-6 flex flex-col gap-2">
+                        <span class="font-mono text-sm font-bold">[ICONO 🔥]</span>
+                        <h3 class="font-bold text-lg text-[#111827]">Directo a Parrilla</h3>
+                        <p class="text-xs text-[#4B5563] leading-relaxed">Cada nota que agregas en tu pedido llega directamente a la pantalla del cocinero y parrillero.</p>
+                    </div>
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-6 flex flex-col gap-2">
+                        <span class="font-mono text-sm font-bold">[ICONO 🧾]</span>
+                        <h3 class="font-bold text-lg text-[#111827]">Atención Ágil</h3>
+                        <p class="text-xs text-[#4B5563] leading-relaxed">Paga en efectivo, tarjeta o transferencia en mostrador y recibe tu comprobante foliado al instante.</p>
+                    </div>
+                </div>
+
+                <!-- 1.5 Footer Público -->
+                <footer class="px-8 py-8 bg-[#E5E7EB] border-t-2 border-[#111827] flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-[#111827] text-[#FFFFFF] font-mono text-xs font-bold flex items-center justify-center">B&amp;B</div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-base text-[#111827]">BRASA &amp; BOLLO</span>
+                            <span class="text-xs text-[#4B5563]">Av. Politécnico Nacional #450, CDMX • Lun - Dom 12:00 a 22:30 hrs</span>
+                        </div>
+                    </div>
+                    <div class="px-5 py-2.5 bg-[#FFFFFF] border border-[#111827] font-mono text-xs font-bold text-[#111827]">
+                        Acceso Operativo (Administrador / Cocinero)
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- FRAME 2 (1280px): 02 - CARRITO CLIENTE (420px) + DOBLE TICKET (680px) -->
+        <!-- ===================================================================== -->
+        <section id="frame-02-carrito-tickets" class="w-[1280px] mx-auto flex flex-col gap-3">
+            <!-- Etiqueta de Frame -->
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-[#111827]">
+                <span>FRAME 02 / 1280px — 02 - Carrito Cliente (Drawer 420px) + Modal Doble Ticket (680px)</span>
+                <span class="text-[#6B7280]">2 ARTBOARDS EN FILA</span>
+            </div>
+
+            <!-- Contenedor de 2 Artboards Lado a Lado -->
+            <div class="w-[1280px] flex items-start justify-between gap-10">
+                
+                <!-- ARTBOARD 2A: DRAWER CARRITO CLIENTE (420px) -->
+                <div class="w-[420px] bg-[#FFFFFF] border-2 border-[#111827] p-6 flex flex-col justify-between gap-6">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between border-b border-[#9CA3AF] pb-4">
+                            <div class="flex flex-col">
+                                <span class="font-mono text-[10px] font-bold uppercase text-[#6B7280]">PEDIDO EN LÍNEA / MESA</span>
+                                <h3 class="font-bold text-xl text-[#111827]">Tu Orden</h3>
+                            </div>
+                            <span class="px-2.5 py-1 bg-[#F3F4F6] border border-[#9CA3AF] font-mono text-xs font-bold">✕</span>
+                        </div>
+
+                        <div class="flex flex-col gap-1.5">
+                            <label class="font-mono text-[11px] font-bold uppercase text-[#374151]">Tu Nombre o Número de Mesa*</label>
+                            <div class="w-full px-3.5 py-2.5 bg-[#F3F4F6] border border-[#9CA3AF] text-xs text-[#6B7280]">
+                                Ej. Mesa 3 - Carlos
+                            </div>
+                        </div>
+
+                        <!-- Items del Carrito -->
+                        <div class="flex flex-col gap-3">
+                            <!-- Item 1 -->
+                            <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-3.5 flex flex-col gap-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-xs text-[#111827]">Doble Queso &amp; Tocino</span>
+                                        <span class="font-mono text-[11px] font-bold text-[#4B5563]">$358.00</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 bg-[#FFFFFF] border border-[#9CA3AF] px-2 py-1 font-mono text-xs">
+                                        <span>-</span>
+                                        <span class="font-bold">2</span>
+                                        <span>+</span>
+                                    </div>
+                                </div>
+                                <div class="w-full px-2.5 py-1.5 bg-[#FFFFFF] border border-dashed border-[#9CA3AF] text-[11px] text-[#6B7280]">
+                                    Nota: Sin pepinillos, bien cocida
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-3.5 flex flex-col gap-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-xs text-[#111827]">Papas Rústicas Romero</span>
+                                        <span class="font-mono text-[11px] font-bold text-[#4B5563]">$65.00</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 bg-[#FFFFFF] border border-[#9CA3AF] px-2 py-1 font-mono text-xs">
+                                        <span>-</span>
+                                        <span class="font-bold">1</span>
+                                        <span>+</span>
+                                    </div>
+                                </div>
+                                <div class="w-full px-2.5 py-1.5 bg-[#FFFFFF] border border-dashed border-[#9CA3AF] text-[11px] text-[#6B7280]">
+                                    Nota para cocina (opcional)...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Forma de Pago -->
+                        <div class="flex flex-col gap-2 pt-2 border-t border-[#9CA3AF]">
+                            <label class="font-mono text-[11px] font-bold uppercase text-[#374151]">¿Cómo deseas pagar? (Obligatorio)*</label>
+                            <div class="grid grid-cols-3 gap-2 font-mono text-xs text-center">
+                                <div class="py-2.5 bg-[#111827] text-[#FFFFFF] font-bold">💵 Efectivo</div>
+                                <div class="py-2.5 bg-[#F3F4F6] border border-[#9CA3AF] text-[#374151]">💳 Tarjeta</div>
+                                <div class="py-2.5 bg-[#F3F4F6] border border-[#9CA3AF] text-[#374151]">📲 Transf.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3 pt-4 border-t-2 border-[#111827]">
+                        <div class="flex items-center justify-between font-mono font-bold text-lg text-[#111827]">
+                            <span>Total:</span>
+                            <span>$423.00 MXN</span>
+                        </div>
+                        <div class="w-full py-3.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-xs font-bold">
+                            Enviar Pedido a Caja y Cocina
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ARTBOARD 2B: MODAL DOBLE TICKET (680px) -->
+                <div class="w-[680px] bg-[#FFFFFF] border-2 border-[#111827] p-6 flex flex-col gap-5">
+                    <div class="flex items-center justify-between border-b border-[#9CA3AF] pb-3">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-[10px] font-bold uppercase text-[#6B7280]">COMPROBANTES GENERADOS</span>
+                            <h3 class="font-bold text-xl text-[#111827]">Doble Ticket de Orden (Térmico)</h3>
+                        </div>
+                        <span class="px-2.5 py-1 bg-[#F3F4F6] border border-[#9CA3AF] font-mono text-xs font-bold">✕</span>
+                    </div>
+
+                    <!-- Grid 2 Tickets -->
+                    <div class="grid grid-cols-2 gap-5 font-mono text-xs">
+                        <!-- Ticket 1: Copia Cliente -->
+                        <div class="bg-[#FFFFFF] border-2 border-dashed border-[#9CA3AF] p-4 flex flex-col gap-2.5">
+                            <div class="text-center border-b border-[#9CA3AF] pb-2">
+                                <div class="font-bold text-sm text-[#111827]">BRASA &amp; BOLLO MÉXICO</div>
+                                <div class="text-[10px] text-[#6B7280]">TICKET #1 - COPIA CLIENTE</div>
+                            </div>
+                            <div class="flex flex-col gap-1 text-[11px]">
+                                <span><strong>Folio:</strong> BB-0102 (Web Pública)</span>
+                                <span><strong>Cliente:</strong> Mesa 3 - Carlos</span>
+                                <span><strong>Fecha:</strong> 03/12/2026 11:25</span>
+                            </div>
+                            <div class="border-y border-[#9CA3AF] py-2 flex flex-col gap-1 text-[11px]">
+                                <div class="flex justify-between"><span>2x Doble Queso &amp; Tocino</span><span>$358.00</span></div>
+                                <div class="flex justify-between"><span>1x Papas Rústicas Romero</span><span>$65.00</span></div>
+                            </div>
+                            <div class="flex justify-between font-bold text-sm pt-1">
+                                <span>TOTAL:</span>
+                                <span>$423.00 MXN</span>
+                            </div>
+                            <span class="text-[11px]"><strong>Forma de Pago:</strong> Efectivo</span>
+                            <span class="text-center text-[10px] text-[#6B7280] pt-1">¡Gracias por disfrutar el fuego artesanal!</span>
+                        </div>
+
+                        <!-- Ticket 2: Copia Cocina / Supervisor -->
+                        <div class="bg-[#F3F4F6] border-2 border-dashed border-[#111827] p-4 flex flex-col gap-2.5">
+                            <div class="text-center border-b border-[#111827] pb-2">
+                                <div class="font-bold text-sm text-[#111827]">COMANDA COCINA / PARRILLA</div>
+                                <div class="text-[10px] text-[#374151]">TICKET #2 - COPIA SUPERVISOR</div>
+                            </div>
+                            <div class="flex justify-between font-bold text-[11px]">
+                                <span>Folio: BB-0102</span>
+                                <span>Hora: 11:25</span>
+                            </div>
+                            <span class="text-[11px]"><strong>Cliente:</strong> Mesa 3 - Carlos</span>
+                            <div class="border-t border-[#111827] pt-2 flex flex-col gap-2 text-[11px]">
+                                <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-2 flex flex-col gap-0.5">
+                                    <span class="font-bold text-xs">2x Doble Queso &amp; Tocino</span>
+                                    <span class="text-[10px] font-bold">OBS: Sin pepinillos, bien cocida</span>
+                                </div>
+                                <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-2 flex flex-col gap-0.5">
+                                    <span class="font-bold text-xs">1x Papas Rústicas Romero</span>
+                                    <span class="text-[10px]">OBS: Preparación estándar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-2 font-mono text-xs">
+                        <div class="flex-1 py-3 bg-[#111827] text-[#FFFFFF] text-center font-bold">
+                            🖨️ Imprimir Ambos Tickets
+                        </div>
+                        <div class="px-6 py-3 bg-[#E5E7EB] border border-[#9CA3AF] text-[#111827] font-bold">
+                            Cerrar
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- FRAME 3 (1024px): 03 - LOGIN OPERATIVO + PANEL ADMIN (CAJA POS Y KPIs)-->
+        <!-- ===================================================================== -->
+        <section id="frame-03-login-admin-pos" class="w-[1024px] mx-auto flex flex-col gap-3">
+            <!-- Etiqueta de Frame -->
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-[#111827]">
+                <span>FRAME 03 / 1024px — 03 - Login Operativo + Panel Admin (Tableta 1 - Caja POS y KPIs)</span>
+                <span class="text-[#6B7280]">TABLET 1024px</span>
+            </div>
+
+            <!-- Artboard Tableta 1: Login + POS -->
+            <div class="w-[1024px] bg-[#FFFFFF] border-2 border-[#111827] flex flex-col">
+                
+                <!-- Bloque Superior: Modal Login Operativo Integrado -->
+                <div class="p-6 bg-[#F3F4F6] border-b-2 border-[#111827] flex flex-col gap-3">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="px-2 py-0.5 bg-[#111827] text-[#FFFFFF] font-bold">MODAL ACCESO RESTRINGIDO (RBAC)</span>
+                        <span class="text-[#6B7280]">admin@brasaybollo.mx / cocina@brasaybollo.mx</span>
+                    </div>
+                    <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-4 grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-4 flex flex-col gap-1">
+                            <span class="font-bold text-sm text-[#111827]">Panel Operativo Brasa &amp; Bollo</span>
+                            <span class="text-[11px] text-[#6B7280]">Acceso por rol a Tableta 1 (Caja) o Tableta 2 (Cocina).</span>
+                        </div>
+                        <div class="col-span-5 grid grid-cols-2 gap-2 font-mono text-xs">
+                            <div class="px-3 py-2 bg-[#F3F4F6] border border-[#9CA3AF] text-[#6B7280]">admin@brasaybollo.mx</div>
+                            <div class="px-3 py-2 bg-[#F3F4F6] border border-[#9CA3AF] text-[#6B7280]">••••••••</div>
+                        </div>
+                        <div class="col-span-3 flex gap-2 font-mono text-xs">
+                            <div class="flex-1 py-2 bg-[#111827] text-[#FFFFFF] text-center font-bold">Entrar</div>
+                            <div class="px-3 py-2 bg-[#E5E7EB] border border-[#9CA3AF] text-center font-bold">Demo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Header Operativo POS -->
+                <header class="px-6 h-16 bg-[#111827] text-[#FFFFFF] flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-[#FFFFFF] text-[#111827] font-mono text-xs font-bold flex items-center justify-center">B&amp;B</div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-sm leading-none">BRASA &amp; BOLLO • POS</span>
+                            <span class="font-mono text-[10px] text-[#E5E7EB] mt-1">ADMIN CAJA (TABLETA 1) • ● NUBE CONECTADA</span>
+                        </div>
+                    </div>
+                    <nav class="flex items-center gap-2 font-mono text-xs">
+                        <span class="px-3 py-1.5 bg-[#FFFFFF] text-[#111827] font-bold">Punto de Venta</span>
+                        <span class="px-3 py-1.5 border border-[#6B7280] text-[#E5E7EB]">Monitor Entregas (2)</span>
+                        <span class="px-3 py-1.5 border border-[#6B7280] text-[#E5E7EB]">Catálogo</span>
+                        <span class="px-3 py-1.5 border border-[#6B7280] text-[#E5E7EB]">Ventas</span>
+                    </nav>
+                </header>
+
+                <!-- Contenido POS -->
+                <div class="p-6 flex flex-col gap-6">
+                    <!-- 4 KPIs -->
+                    <div class="grid grid-cols-4 gap-4 font-mono">
+                        <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-4 flex flex-col gap-1">
+                            <span class="text-[10px] font-bold uppercase text-[#6B7280]">Órdenes Activas</span>
+                            <span class="text-2xl font-bold text-[#111827]">04</span>
+                            <span class="text-[10px] text-[#6B7280]">En cocina o parrilla</span>
+                        </div>
+                        <div class="bg-[#E5E7EB] border-2 border-[#111827] p-4 flex flex-col gap-1">
+                            <span class="text-[10px] font-bold uppercase text-[#111827]">Listas para Entregar</span>
+                            <span class="text-2xl font-bold text-[#111827]">02</span>
+                            <span class="text-[10px] text-[#374151]">Notificadas por cocina</span>
+                        </div>
+                        <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-4 flex flex-col gap-1">
+                            <span class="text-[10px] font-bold uppercase text-[#6B7280]">Órdenes Entregadas</span>
+                            <span class="text-2xl font-bold text-[#111827]">18</span>
+                            <span class="text-[10px] text-[#6B7280]">Completadas hoy</span>
+                        </div>
+                        <div class="bg-[#111827] text-[#FFFFFF] p-4 flex flex-col gap-1">
+                            <span class="text-[10px] font-bold uppercase text-[#E5E7EB]">Ventas del Día</span>
+                            <span class="text-2xl font-bold">$4,850.00</span>
+                            <span class="text-[10px] text-[#9CA3AF]">MXN cobrados</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Principal POS: Catálogo (7 cols) + Orden Actual (5 cols) -->
+                    <div class="grid grid-cols-12 gap-6 items-start">
+                        <!-- Catálogo Rápido -->
+                        <div class="col-span-7 flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-lg text-[#111827]">Capturar Orden en Caja</h3>
+                                <div class="flex gap-1.5 font-mono text-[10px]">
+                                    <span class="px-2.5 py-1 bg-[#111827] text-[#FFFFFF] font-bold">Todas</span>
+                                    <span class="px-2.5 py-1 bg-[#F3F4F6] border border-[#9CA3AF]">Clásicas</span>
+                                    <span class="px-2.5 py-1 bg-[#F3F4F6] border border-[#9CA3AF]">Especiales</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Item POS 1 -->
+                                <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3 flex items-center gap-3">
+                                    <div class="w-16 h-16 bg-[#F3F4F6] border border-[#9CA3AF] shrink-0 relative flex items-center justify-center">
+                                        <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 64 64" fill="none">
+                                            <line x1="0" y1="0" x2="64" y2="64" stroke-width="1"/>
+                                            <line x1="64" y1="0" x2="0" y2="64" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 flex flex-col gap-1">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-bold text-xs">Clásica Americana</span>
+                                            <span class="font-mono font-bold text-xs">$135</span>
+                                        </div>
+                                        <span class="text-[10px] text-[#6B7280]">Carne 180g, cheddar...</span>
+                                        <div class="w-full py-1 bg-[#111827] text-[#FFFFFF] text-center font-mono text-[10px] font-bold">+ Agregar</div>
+                                    </div>
+                                </div>
+                                <!-- Item POS 2 -->
+                                <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3 flex items-center gap-3">
+                                    <div class="w-16 h-16 bg-[#F3F4F6] border border-[#9CA3AF] shrink-0 relative flex items-center justify-center">
+                                        <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 64 64" fill="none">
+                                            <line x1="0" y1="0" x2="64" y2="64" stroke-width="1"/>
+                                            <line x1="64" y1="0" x2="0" y2="64" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 flex flex-col gap-1">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-bold text-xs">Doble Queso Tocino</span>
+                                            <span class="font-mono font-bold text-xs">$179</span>
+                                        </div>
+                                        <span class="text-[10px] text-[#6B7280]">Doble smash 360g...</span>
+                                        <div class="w-full py-1 bg-[#111827] text-[#FFFFFF] text-center font-mono text-[10px] font-bold">+ Agregar</div>
+                                    </div>
+                                </div>
+                                <!-- Item POS 3 -->
+                                <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3 flex items-center gap-3">
+                                    <div class="w-16 h-16 bg-[#F3F4F6] border border-[#9CA3AF] shrink-0 relative flex items-center justify-center">
+                                        <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 64 64" fill="none">
+                                            <line x1="0" y1="0" x2="64" y2="64" stroke-width="1"/>
+                                            <line x1="64" y1="0" x2="0" y2="64" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 flex flex-col gap-1">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-bold text-xs">BBQ Ahumada</span>
+                                            <span class="font-mono font-bold text-xs">$169</span>
+                                        </div>
+                                        <span class="text-[10px] text-[#6B7280]">Gouda, aros cebolla...</span>
+                                        <div class="w-full py-1 bg-[#111827] text-[#FFFFFF] text-center font-mono text-[10px] font-bold">+ Agregar</div>
+                                    </div>
+                                </div>
+                                <!-- Item POS 4 -->
+                                <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3 flex items-center gap-3">
+                                    <div class="w-16 h-16 bg-[#F3F4F6] border border-[#9CA3AF] shrink-0 relative flex items-center justify-center">
+                                        <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 64 64" fill="none">
+                                            <line x1="0" y1="0" x2="64" y2="64" stroke-width="1"/>
+                                            <line x1="64" y1="0" x2="0" y2="64" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 flex flex-col gap-1">
+                                        <div class="flex justify-between items-center">
+                                            <span class="font-bold text-xs">Papas Rústicas</span>
+                                            <span class="font-mono font-bold text-xs">$65</span>
+                                        </div>
+                                        <span class="text-[10px] text-[#6B7280]">Sal de mar y romero...</span>
+                                        <div class="w-full py-1 bg-[#111827] text-[#FFFFFF] text-center font-mono text-[10px] font-bold">+ Agregar</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ticket / Comanda Actual (5 cols) -->
+                        <div class="col-span-5 bg-[#F3F4F6] border-2 border-[#111827] p-5 flex flex-col gap-4">
+                            <div class="flex items-center justify-between border-b border-[#9CA3AF] pb-2">
+                                <div class="flex flex-col">
+                                    <span class="font-mono text-[10px] font-bold uppercase text-[#6B7280]">TABLETA 1 • CAJA</span>
+                                    <h4 class="font-bold text-base text-[#111827]">Orden Actual</h4>
+                                </div>
+                                <span class="font-mono text-xs underline text-[#4B5563]">Limpiar</span>
+                            </div>
+
+                            <div class="flex flex-col gap-1">
+                                <label class="font-mono text-[10px] font-bold uppercase text-[#4B5563]">Nombre del Cliente / Mesa</label>
+                                <div class="w-full px-3 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-xs text-[#6B7280]">Ej. Mesa 4 o Juan Pérez</div>
+                            </div>
+
+                            <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3 flex flex-col gap-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-xs">Clásica Americana</span>
+                                        <span class="font-mono text-[11px] text-[#4B5563]">$135.00</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 bg-[#F3F4F6] border border-[#9CA3AF] px-2 py-0.5 font-mono text-xs">
+                                        <span>-</span><span class="font-bold">1</span><span>+</span>
+                                    </div>
+                                </div>
+                                <div class="px-2.5 py-1 bg-[#F3F4F6] border border-dashed border-[#9CA3AF] text-[10px] text-[#6B7280]">
+                                    Observación: Sin cebolla, término 3/4
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-1.5 pt-2 border-t border-[#9CA3AF]">
+                                <label class="font-mono text-[10px] font-bold uppercase text-[#374151]">Forma de Pago (Obligatorio)*</label>
+                                <div class="grid grid-cols-3 gap-2 font-mono text-[11px] text-center">
+                                    <div class="py-2 bg-[#111827] text-[#FFFFFF] font-bold">💵 Efectivo</div>
+                                    <div class="py-2 bg-[#FFFFFF] border border-[#9CA3AF]">💳 Tarjeta</div>
+                                    <div class="py-2 bg-[#FFFFFF] border border-[#9CA3AF]">📲 Transf.</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3 flex flex-col gap-1 font-mono">
+                                <div class="flex justify-between text-xs text-[#6B7280]">
+                                    <span>Artículos:</span>
+                                    <span>1</span>
+                                </div>
+                                <div class="flex justify-between font-bold text-base text-[#111827]">
+                                    <span>Total a Cobrar:</span>
+                                    <span>$135.00 MXN</span>
+                                </div>
+                            </div>
+
+                            <div class="w-full py-3 bg-[#111827] text-[#FFFFFF] text-center font-mono text-xs font-bold">
+                                Cobrar, Imprimir 2 Tickets y Enviar a Cocina
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- FRAME 4 (1024px): 04 - PANEL ADMIN (MONITOR ENTREGAS & CRUD CATÁLOGO) -->
+        <!-- ===================================================================== -->
+        <section id="frame-04-admin-monitor-crud" class="w-[1024px] mx-auto flex flex-col gap-3">
+            <!-- Etiqueta de Frame -->
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-[#111827]">
+                <span>FRAME 04 / 1024px — 04 - Panel Admin (Tableta 1 - Monitor de Entregas y CRUD Catálogo)</span>
+                <span class="text-[#6B7280]">TABLET 1024px</span>
+            </div>
+
+            <!-- Artboard Tableta 1: Monitor + CRUD -->
+            <div class="w-[1024px] bg-[#FFFFFF] border-2 border-[#111827] p-6 flex flex-col gap-8">
+                
+                <!-- Sección Superior: Monitor Operativo & Entregas -->
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center justify-between border-b border-[#9CA3AF] pb-3">
+                        <div class="flex flex-col">
+                            <span class="font-mono text-[10px] font-bold uppercase text-[#6B7280]">VISTA B • TIEMPO REAL</span>
+                            <h3 class="font-bold text-xl text-[#111827]">Monitor Operativo &amp; Entregas</h3>
+                        </div>
+                        <div class="px-4 py-2 bg-[#111827] text-[#FFFFFF] font-mono text-xs font-bold">
+                            🔔 2 Órdenes Listas en Cocina
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <!-- Card Monitor 1: Lista -->
+                        <div class="bg-[#F3F4F6] border-2 border-[#111827] p-4 flex flex-col gap-3">
+                            <div class="flex items-center justify-between font-mono">
+                                <span class="font-bold text-base">BB-0104</span>
+                                <span class="px-2 py-0.5 bg-[#111827] text-[#FFFFFF] text-[10px] font-bold">🔔 LISTA ENTREGAR</span>
+                            </div>
+                            <span class="text-xs text-[#4B5563]">Cliente: Mesa 2 • 11:20</span>
+                            <div class="border-y border-[#9CA3AF] py-2 text-xs">
+                                • <strong>2x</strong> Doble Queso &amp; Tocino
+                            </div>
+                            <div class="flex items-center justify-between font-mono text-xs pt-1">
+                                <span class="font-bold">$358.00 (Tarjeta)</span>
+                                <span class="px-3 py-1.5 bg-[#111827] text-[#FFFFFF] font-bold">Confirmar Entrega</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Monitor 2: En Parrilla -->
+                        <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-4 flex flex-col gap-3">
+                            <div class="flex items-center justify-between font-mono">
+                                <span class="font-bold text-base">BB-0105</span>
+                                <span class="px-2 py-0.5 bg-[#E5E7EB] border border-[#9CA3AF] text-[10px] font-bold">En Parrilla</span>
+                            </div>
+                            <span class="text-xs text-[#4B5563]">Cliente: Mostrador • 11:22</span>
+                            <div class="border-y border-[#9CA3AF] py-2 text-xs">
+                                • <strong>1x</strong> BBQ Ahumada Crunch
+                            </div>
+                            <div class="flex items-center justify-between font-mono text-xs pt-1">
+                                <span class="font-bold">$169.00 (Efectivo)</span>
+                                <span class="px-3 py-1.5 bg-[#F3F4F6] border border-[#9CA3AF] font-bold">Confirmar Entrega</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Monitor 3: Recibida -->
+                        <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-4 flex flex-col gap-3">
+                            <div class="flex items-center justify-between font-mono">
+                                <span class="font-bold text-base">BB-0106</span>
+                                <span class="px-2 py-0.5 bg-[#E5E7EB] border border-[#9CA3AF] text-[10px] font-bold">Recibida</span>
+                            </div>
+                            <span class="text-xs text-[#4B5563]">Cliente: Mesa 5 • 11:24</span>
+                            <div class="border-y border-[#9CA3AF] py-2 text-xs">
+                                • <strong>2x</strong> Clásica Americana
+                            </div>
+                            <div class="flex items-center justify-between font-mono text-xs pt-1">
+                                <span class="font-bold">$270.00 (Transf.)</span>
+                                <span class="px-3 py-1.5 bg-[#F3F4F6] border border-[#9CA3AF] font-bold">Confirmar Entrega</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección Inferior: Gestión CRUD de Productos -->
+                <div class="pt-6 border-t-2 border-dashed border-[#9CA3AF] grid grid-cols-12 gap-6 items-start">
+                    <!-- Formulario CRUD (5 cols) -->
+                    <div class="col-span-5 bg-[#F3F4F6] border border-[#9CA3AF] p-5 flex flex-col gap-3">
+                        <span class="font-mono text-[10px] font-bold uppercase text-[#6B7280]">VISTA C • CRUD FIRESTORE</span>
+                        <h4 class="font-bold text-lg text-[#111827]">Nuevo / Editar Producto</h4>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-mono text-[10px] font-bold uppercase">Nombre del Producto</label>
+                            <div class="px-3 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-xs text-[#6B7280]">Ej. Doble Queso Especial</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="flex flex-col gap-1">
+                                <label class="font-mono text-[10px] font-bold uppercase">Categoría</label>
+                                <div class="px-3 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-xs">Hamb. Clásicas ▾</div>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-mono text-[10px] font-bold uppercase">Precio (MXN)</label>
+                                <div class="px-3 py-2 bg-[#FFFFFF] border border-[#9CA3AF] font-mono text-xs">145.00</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-mono text-[10px] font-bold uppercase">URL Fotografía</label>
+                            <div class="px-3 py-2 bg-[#FFFFFF] border border-[#9CA3AF] font-mono text-[11px] text-[#6B7280]">https://images.unsplash.com/...</div>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-xs">
+                            <span class="w-4 h-4 bg-[#111827] text-[#FFFFFF] flex items-center justify-center text-[10px]">✓</span>
+                            <span>Destacar en Carrusel Principal</span>
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <label class="font-mono text-[10px] font-bold uppercase">Ingredientes Descriptivos</label>
+                            <div class="px-3 py-2 bg-[#FFFFFF] border border-[#9CA3AF] text-xs text-[#6B7280] h-14">Carne 180g, queso cheddar, pan brioche...</div>
+                        </div>
+                        <div class="flex gap-2 pt-1 font-mono text-xs">
+                            <div class="flex-1 py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-bold">Guardar Producto</div>
+                            <div class="px-4 py-2.5 bg-[#FFFFFF] border border-[#9CA3AF] text-center">Cancelar</div>
+                        </div>
+                    </div>
+
+                    <!-- Listado Activo (7 cols) -->
+                    <div class="col-span-7 flex flex-col gap-3">
+                        <h4 class="font-bold text-lg text-[#111827]">Catálogo Activo por Categoría</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Card CRUD 1 -->
+                            <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3.5 flex flex-col gap-3">
+                                <div class="flex gap-3">
+                                    <div class="w-16 h-16 bg-[#F3F4F6] border border-[#9CA3AF] shrink-0 relative">
+                                        <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 64 64" fill="none">
+                                            <line x1="0" y1="0" x2="64" y2="64" stroke-width="1"/>
+                                            <line x1="64" y1="0" x2="0" y2="64" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 flex flex-col gap-1">
+                                        <div class="flex justify-between font-mono text-[10px]">
+                                            <span class="px-1.5 py-0.5 bg-[#E5E7EB]">Clásicas</span>
+                                            <span class="font-bold">$135.00</span>
+                                        </div>
+                                        <span class="font-bold text-xs">Clásica Americana</span>
+                                        <span class="text-[10px] text-[#6B7280]">Carne 180g, queso cheddar...</span>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 pt-2 border-t border-[#E5E7EB] font-mono text-xs">
+                                    <div class="flex-1 py-1.5 bg-[#F3F4F6] border border-[#9CA3AF] text-center font-bold">Editar</div>
+                                    <div class="px-3 py-1.5 bg-[#FFFFFF] border border-[#9CA3AF] text-center">Eliminar</div>
+                                </div>
+                            </div>
+
+                            <!-- Card CRUD 2 -->
+                            <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-3.5 flex flex-col gap-3">
+                                <div class="flex gap-3">
+                                    <div class="w-16 h-16 bg-[#F3F4F6] border border-[#9CA3AF] shrink-0 relative">
+                                        <svg class="w-full h-full stroke-[#9CA3AF]" viewBox="0 0 64 64" fill="none">
+                                            <line x1="0" y1="0" x2="64" y2="64" stroke-width="1"/>
+                                            <line x1="64" y1="0" x2="0" y2="64" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1 flex flex-col gap-1">
+                                        <div class="flex justify-between font-mono text-[10px]">
+                                            <span class="px-1.5 py-0.5 bg-[#E5E7EB]">Especiales</span>
+                                            <span class="font-bold">$179.00</span>
+                                        </div>
+                                        <span class="font-bold text-xs">Doble Queso &amp; Tocino</span>
+                                        <span class="text-[10px] text-[#6B7280]">Doble carne smash 360g...</span>
+                                    </div>
+                                </div>
+                                <div class="flex gap-2 pt-2 border-t border-[#E5E7EB] font-mono text-xs">
+                                    <div class="flex-1 py-1.5 bg-[#F3F4F6] border border-[#9CA3AF] text-center font-bold">Editar</div>
+                                    <div class="px-3 py-1.5 bg-[#FFFFFF] border border-[#9CA3AF] text-center">Eliminar</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- FRAME 5 (1024px): 05 - PANEL ADMIN (HISTORIAL Y REPORTES DE VENTAS)   -->
+        <!-- ===================================================================== -->
+        <section id="frame-05-admin-reportes" class="w-[1024px] mx-auto flex flex-col gap-3">
+            <!-- Etiqueta de Frame -->
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-[#111827]">
+                <span>FRAME 05 / 1024px — 05 - Panel Admin (Tableta 1 - Historial y Reportes de Ventas)</span>
+                <span class="text-[#6B7280]">TABLET 1024px</span>
+            </div>
+
+            <!-- Artboard Tableta 1: Reportes -->
+            <div class="w-[1024px] bg-[#FFFFFF] border-2 border-[#111827] p-6 flex flex-col gap-6">
+                
+                <!-- Barra Filtro de Fechas -->
+                <div class="bg-[#111827] text-[#FFFFFF] p-5 flex items-center justify-between">
+                    <div class="flex flex-col gap-1">
+                        <span class="font-mono text-[10px] text-[#9CA3AF] uppercase">VISTA D • AUDITORÍA Y CORTE</span>
+                        <h3 class="font-bold text-xl">Historial y Reporte de Ventas</h3>
+                        <p class="text-xs text-[#E5E7EB]">Filtra por fecha o periodo y consulta el acumulado de ingresos y métodos de pago.</p>
+                    </div>
+                    <div class="flex items-center gap-2 font-mono text-xs">
+                        <div class="px-3 py-2 bg-[#FFFFFF] text-[#111827] font-bold">2026-12-01</div>
+                        <span>a</span>
+                        <div class="px-3 py-2 bg-[#FFFFFF] text-[#111827] font-bold">2026-12-03</div>
+                        <div class="px-3.5 py-2 bg-[#E5E7EB] text-[#111827] font-bold">Ver Todo</div>
+                    </div>
+                </div>
+
+                <!-- 4 Tarjetas Resumen Financiero -->
+                <div class="grid grid-cols-4 gap-4 font-mono">
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-4 flex flex-col gap-1">
+                        <span class="text-xs text-[#6B7280]">Ventas del Periodo</span>
+                        <span class="text-xl font-bold text-[#111827]">$12,480.00 MXN</span>
+                    </div>
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-4 flex flex-col gap-1">
+                        <span class="text-xs text-[#6B7280]">Total Órdenes</span>
+                        <span class="text-xl font-bold text-[#111827]">48</span>
+                    </div>
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-4 flex flex-col gap-1">
+                        <span class="text-xs text-[#6B7280]">Efectivo</span>
+                        <span class="text-xl font-bold text-[#111827]">$5,120.00</span>
+                    </div>
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-4 flex flex-col gap-1">
+                        <span class="text-xs text-[#6B7280]">Tarjeta / Transf.</span>
+                        <span class="text-xl font-bold text-[#111827]">$7,360.00</span>
+                    </div>
+                </div>
+
+                <!-- Tabla de Historial -->
+                <div class="border border-[#9CA3AF] overflow-hidden">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-[#E5E7EB] border-b border-[#9CA3AF] font-mono text-[11px] uppercase text-[#374151]">
+                                <th class="p-3.5">Folio</th>
+                                <th class="p-3.5">Origen</th>
+                                <th class="p-3.5">Fecha / Hora</th>
+                                <th class="p-3.5">Cliente</th>
+                                <th class="p-3.5">Detalle</th>
+                                <th class="p-3.5">Pago</th>
+                                <th class="p-3.5">Estado</th>
+                                <th class="p-3.5 text-right">Total</th>
+                                <th class="p-3.5 text-center">Tickets</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#9CA3AF]">
+                            <tr>
+                                <td class="p-3.5 font-mono font-bold">BB-0104</td>
+                                <td class="p-3.5">Web Pública</td>
+                                <td class="p-3.5 font-mono text-[11px]">03/12/2026 11:20</td>
+                                <td class="p-3.5 font-semibold">Mesa 2</td>
+                                <td class="p-3.5">2x Doble Queso &amp; Tocino</td>
+                                <td class="p-3.5">Tarjeta</td>
+                                <td class="p-3.5"><span class="px-2 py-0.5 bg-[#E5E7EB] border border-[#9CA3AF] font-mono text-[10px] font-bold">Entregada</span></td>
+                                <td class="p-3.5 text-right font-mono font-bold">$358.00</td>
+                                <td class="p-3.5 text-center"><span class="px-2.5 py-1 bg-[#111827] text-[#FFFFFF] font-mono text-[10px] font-bold">Ver 2 Tickets</span></td>
+                            </tr>
+                            <tr class="bg-[#F3F4F6]">
+                                <td class="p-3.5 font-mono font-bold">BB-0103</td>
+                                <td class="p-3.5">Caja (Tab 1)</td>
+                                <td class="p-3.5 font-mono text-[11px]">03/12/2026 11:05</td>
+                                <td class="p-3.5 font-semibold">Mostrador</td>
+                                <td class="p-3.5">1x Clásica, 1x Papas Rústicas</td>
+                                <td class="p-3.5">Efectivo</td>
+                                <td class="p-3.5"><span class="px-2 py-0.5 bg-[#E5E7EB] border border-[#9CA3AF] font-mono text-[10px] font-bold">Entregada</span></td>
+                                <td class="p-3.5 text-right font-mono font-bold">$200.00</td>
+                                <td class="p-3.5 text-center"><span class="px-2.5 py-1 bg-[#111827] text-[#FFFFFF] font-mono text-[10px] font-bold">Ver 2 Tickets</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3.5 font-mono font-bold">BB-0102</td>
+                                <td class="p-3.5">Web Pública</td>
+                                <td class="p-3.5 font-mono text-[11px]">03/12/2026 10:48</td>
+                                <td class="p-3.5 font-semibold">Mesa 3 - Carlos</td>
+                                <td class="p-3.5">2x Doble Queso, 1x Papas</td>
+                                <td class="p-3.5">Transferencia</td>
+                                <td class="p-3.5"><span class="px-2 py-0.5 bg-[#E5E7EB] border border-[#9CA3AF] font-mono text-[10px] font-bold">Entregada</span></td>
+                                <td class="p-3.5 text-right font-mono font-bold">$423.00</td>
+                                <td class="p-3.5 text-center"><span class="px-2.5 py-1 bg-[#111827] text-[#FFFFFF] font-mono text-[10px] font-bold">Ver 2 Tickets</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- FRAME 6 (1024px): 06 - COCINA Y PARRILLA KDS (TABLETA 2 - KANBAN)     -->
+        <!-- ===================================================================== -->
+        <section id="frame-06-cocina-kds" class="w-[1024px] mx-auto flex flex-col gap-3">
+            <!-- Etiqueta de Frame -->
+            <div class="flex items-center justify-between font-mono text-xs font-bold text-[#111827]">
+                <span>FRAME 06 / 1024px — 06 - Cocina y Parrilla KDS (Tableta 2 - Tablero Kanban 3 Columnas)</span>
+                <span class="text-[#6B7280]">TABLET 1024px</span>
+            </div>
+
+            <!-- Artboard Tableta 2: Cocina KDS -->
+            <div class="w-[1024px] bg-[#FFFFFF] border-2 border-[#111827] flex flex-col">
+                
+                <!-- Header Tableta 2 -->
+                <header class="px-6 h-16 bg-[#111827] text-[#FFFFFF] flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 bg-[#FFFFFF] text-[#111827] font-mono text-xs font-bold flex items-center justify-center">B&amp;B</div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-sm leading-none">BRASA &amp; BOLLO • POS</span>
+                            <span class="font-mono text-[10px] text-[#E5E7EB] mt-1">COCINERO / SUP. (TABLETA 2) • ● NUBE CONECTADA</span>
+                        </div>
+                    </div>
+                    <div class="px-4 py-1.5 border border-[#6B7280] font-mono text-xs text-[#E5E7EB]">
+                        ← Volver a Web Pública
+                    </div>
+                </header>
+
+                <div class="p-6 flex flex-col gap-6">
+                    <!-- Banner Superior Cocina -->
+                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-5 flex items-center justify-between">
+                        <div class="flex flex-col gap-1">
+                            <span class="self-start px-2.5 py-0.5 bg-[#111827] text-[#FFFFFF] font-mono text-[10px] font-bold uppercase">Tableta 2 • Cocina &amp; Parrilla</span>
+                            <h3 class="font-bold text-2xl text-[#111827]">Bandeja de Órdenes Pendientes</h3>
+                            <p class="text-xs text-[#4B5563]">Flujo operativo en tiempo real: Recibida → Canalizar a Parrilla → Marcar Lista.</p>
+                        </div>
+                        <div class="flex gap-3 font-mono text-center">
+                            <div class="bg-[#FFFFFF] border border-[#9CA3AF] px-5 py-2.5 flex flex-col">
+                                <span class="text-2xl font-bold text-[#111827]">02</span>
+                                <span class="text-[10px] uppercase text-[#6B7280]">Por Preparar</span>
+                            </div>
+                            <div class="bg-[#111827] text-[#FFFFFF] px-5 py-2.5 flex flex-col">
+                                <span class="text-2xl font-bold">01</span>
+                                <span class="text-[10px] uppercase text-[#E5E7EB]">En Parrilla</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tablero Kanban 3 Columnas -->
+                    <div class="grid grid-cols-3 gap-5 items-start">
+                        
+                        <!-- Columna 1: Órdenes Recibidas -->
+                        <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-4 flex flex-col gap-4">
+                            <div class="flex items-center justify-between border-b border-[#9CA3AF] pb-2">
+                                <span class="font-bold text-sm text-[#111827]">1. Órdenes Recibidas</span>
+                                <span class="px-2 py-0.5 bg-[#111827] text-[#FFFFFF] font-mono text-xs font-bold">2</span>
+                            </div>
+
+                            <!-- Tarjeta Comanda 1 -->
+                            <div class="bg-[#FFFFFF] border border-[#111827] p-4 flex flex-col gap-3">
+                                <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-2">
+                                    <div class="flex flex-col">
+                                        <span class="font-mono font-bold text-base text-[#111827]">BB-0106</span>
+                                        <span class="font-mono text-[10px] text-[#6B7280]">Web Pública</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-[#E5E7EB] font-mono text-[10px] font-bold">🕒 11:24 • Mesa 5</span>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-2.5 flex flex-col gap-0.5">
+                                        <span class="font-bold text-xs text-[#111827]">2x Clásica Americana</span>
+                                        <span class="font-mono text-[10px] font-bold text-[#111827]">⚠️ Nota: Sin cebolla, extra queso</span>
+                                    </div>
+                                    <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-2.5">
+                                        <span class="font-bold text-xs text-[#111827]">1x Aros de Cebolla Dorados</span>
+                                    </div>
+                                </div>
+                                <div class="w-full py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-[11px] font-bold uppercase">
+                                    🔥 Canalizar a Parrilla
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta Comanda 2 -->
+                            <div class="bg-[#FFFFFF] border border-[#111827] p-4 flex flex-col gap-3">
+                                <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-2">
+                                    <div class="flex flex-col">
+                                        <span class="font-mono font-bold text-base text-[#111827]">BB-0107</span>
+                                        <span class="font-mono text-[10px] text-[#6B7280]">Caja (Tableta 1)</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-[#E5E7EB] font-mono text-[10px] font-bold">🕒 11:25 • Ana G.</span>
+                                </div>
+                                <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-2.5">
+                                    <span class="font-bold text-xs text-[#111827]">1x Veggie Portobello</span>
+                                </div>
+                                <div class="w-full py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-[11px] font-bold uppercase">
+                                    🔥 Canalizar a Parrilla
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna 2: En Parrilla (Parrillero) -->
+                        <div class="bg-[#E5E7EB] border-2 border-[#111827] p-4 flex flex-col gap-4">
+                            <div class="flex items-center justify-between border-b border-[#111827] pb-2">
+                                <span class="font-bold text-sm text-[#111827]">2. En Parrilla (Parrillero)</span>
+                                <span class="px-2 py-0.5 bg-[#FFFFFF] border border-[#111827] font-mono text-xs font-bold">1</span>
+                            </div>
+
+                            <!-- Tarjeta En Parrilla -->
+                            <div class="bg-[#FFFFFF] border border-[#111827] p-4 flex flex-col gap-3">
+                                <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-2">
+                                    <div class="flex flex-col">
+                                        <span class="font-mono font-bold text-base text-[#111827]">BB-0105</span>
+                                        <span class="font-mono text-[10px] text-[#6B7280]">Caja (Tableta 1)</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-[#E5E7EB] font-mono text-[10px] font-bold">🕒 11:22 • Mostrador</span>
+                                </div>
+                                <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-2.5 flex flex-col gap-0.5">
+                                    <span class="font-bold text-xs text-[#111827]">1x BBQ Ahumada Crunch</span>
+                                    <span class="font-mono text-[10px] font-bold text-[#111827]">⚠️ Nota: Término bien cocida</span>
+                                </div>
+                                <div class="w-full py-2.5 bg-[#111827] text-[#FFFFFF] text-center font-mono text-[11px] font-bold uppercase">
+                                    ✅ Marcar Orden Lista (Notificar Caja)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna 3: Listas para Entrega -->
+                        <div class="bg-[#F3F4F6] border border-dashed border-[#9CA3AF] p-4 flex flex-col gap-4">
+                            <div class="flex items-center justify-between border-b border-[#9CA3AF] pb-2">
+                                <span class="font-bold text-sm text-[#111827]">3. Listas para Entrega</span>
+                                <span class="px-2 py-0.5 bg-[#E5E7EB] border border-[#9CA3AF] font-mono text-xs font-bold">1</span>
+                            </div>
+
+                            <!-- Tarjeta Lista -->
+                            <div class="bg-[#FFFFFF] border border-[#9CA3AF] p-4 flex flex-col gap-3">
+                                <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-2">
+                                    <div class="flex flex-col">
+                                        <span class="font-mono font-bold text-base text-[#111827]">BB-0104</span>
+                                        <span class="font-mono text-[10px] text-[#6B7280]">Web Pública</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 bg-[#E5E7EB] font-mono text-[10px] font-bold">🕒 11:20 • Mesa 2</span>
+                                </div>
+                                <div class="bg-[#F3F4F6] border border-[#9CA3AF] p-2.5">
+                                    <span class="font-bold text-xs text-[#111827]">2x Doble Queso &amp; Tocino</span>
+                                </div>
+                                <div class="w-full py-2 bg-[#E5E7EB] border border-[#9CA3AF] text-center font-mono text-[10px] font-bold text-[#111827]">
+                                    🔔 Notificada al Administrador para entrega
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
